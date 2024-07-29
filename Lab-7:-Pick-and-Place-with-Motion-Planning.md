@@ -1,0 +1,1 @@
+# Lab 7: Pick and Place with Motion Planning
