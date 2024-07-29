@@ -1,4 +1,4 @@
-# Welcome to the TECHIN516 wiki!
+# Welcome to the TECHIN516 Wiki!
 
 * [Lab 0: Linux introduction and ROS installation](https://github.com/GIXLabs/TECHIN516/wiki/Lab-0:-Linux-introduction-and-ROS-installation)
 
