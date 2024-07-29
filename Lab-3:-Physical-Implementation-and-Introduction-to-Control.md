@@ -1,5 +1,3 @@
-Here's the GitHub wiki format version of the LaTeX document you provided:
-
 # Physical Implementations and Introduction to Control
 
 ## 1. Sensor inaccuracies in the physical robot
