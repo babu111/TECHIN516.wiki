@@ -1,0 +1,1 @@
+# Lab 8: Pick and Place tasks using the physical robotic arm
