@@ -1,4 +1,4 @@
-# Pick and Place tasks and Arm Motion Planning
+# Pick and Place Tasks and Arm Motion Planning
 
 ## Learning Objectives
 
