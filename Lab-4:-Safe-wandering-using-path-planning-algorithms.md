@@ -1,5 +1,3 @@
-Here's the GitHub wiki format version of the LaTeX document you provided:
-
 # Safe wandering using path planning algorithms
 
 ## Learning Objectives
