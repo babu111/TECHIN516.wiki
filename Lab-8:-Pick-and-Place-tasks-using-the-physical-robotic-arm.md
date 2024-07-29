@@ -20,8 +20,8 @@ In this lab, you must showcase your ability to perform tasks using the robot arm
 
 [Lab8_Setup]
 
-**   Solution:**
+**Solution:**
 
-   **Your video link is:**
+*    **Your video link is:**
 
-   **Your description is:**
+*    **Your description is:**
