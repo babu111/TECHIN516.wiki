@@ -6,11 +6,13 @@ All the details of Linux you need are in the slides. Now we will use Linux for p
 
    **Solution:**
 
-2. Download our file lab0_linux.zip and save it into your new Tech516Lab0 directory by running:
+2. Download our file [lab0_linux.zip](https://drive.google.com/uc?id=1kg1-A8zTnoSGl5ZKVx5ocvFi3z1A-xDz) and save it into your new Tech516Lab0 directory by running:
 
    ```bash
    $ cd Tech516Lab0    
    $ gdown --id 1kg1-A8zTnoSGl5ZKVx5ocvFi3z1A-xDz
+     OR
+   $ python -m gdown --id 1kg1-A8zTnoSGl5ZKVx5ocvFi3z1A-xDz //File DNE on Google Drive as of 8/13/2024.
    ```
 
    Unzip the '.zip file':
