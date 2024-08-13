@@ -9,15 +9,15 @@ All the details of Linux you need are in the slides. Now we will use Linux for p
 2. Download our file [lab0_linux.zip](https://drive.google.com/uc?id=1kg1-A8zTnoSGl5ZKVx5ocvFi3z1A-xDz) and save it into your new Tech516Lab0 directory by running:
 
    ```bash
-   $ cd Tech516Lab0    
-   $ gdown --id 1kg1-A8zTnoSGl5ZKVx5ocvFi3z1A-xDz
+   cd Tech516Lab0    
+   gdown --id 1kg1-A8zTnoSGl5ZKVx5ocvFi3z1A-xDz
      OR
-   $ python -m gdown --id 1kg1-A8zTnoSGl5ZKVx5ocvFi3z1A-xDz //File DNE on Google Drive as of 8/13/2024.
+   python -m gdown --id 1kg1-A8zTnoSGl5ZKVx5ocvFi3z1A-xDz //File DNE on Google Drive as of 8/13/2024.
    ```
 
    Unzip the '.zip file':
    ```bash
-   $ unzip lab0_linux.zip
+   unzip lab0_linux.zip
    ```
 
 3. Assume you are in the *lab0_linux* directory, Copy the file *car_brain.py* from the current directory to the *src* subdirectory.
@@ -114,12 +114,12 @@ As we have learned ROS messages and ROS services, here we will learn how to writ
 
 1. Please follow the tutorial to create a msg file named Num in the beginner_tutorials package. Modify the package.xml and CMakeLists.txt, and provide a screenshot of the result of 
    ```bash
-   $ rosmsg show Num
+   rosmsg show Num
    ```
 
 2. Follow the tutorial to create a srv named AddTwoInts in beginner_tutorials. Then provide a screenshot of the result of 
    ```bash
-   $ rossrv show beginner_tutorials/AddTwoInts
+   rossrv show beginner_tutorials/AddTwoInts
    ```
 
 ## 2.9 Writing a Simple Publisher and Subscriber (Python)
