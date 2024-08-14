@@ -78,7 +78,7 @@ Following tutorial 3 and 4, please provide a screenshot of the list of files in 
 
 Please answer the following questions:
 
-1. How to run the ROS master. 
+1. How to run the ROS master. FOR ROS2: DISCOVERY SERVER
 
    **Solution:**
 
