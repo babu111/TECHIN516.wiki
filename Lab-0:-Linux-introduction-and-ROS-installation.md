@@ -50,11 +50,17 @@ All the details of Linux you need are in the slides. Now we will use Linux for p
 
     **Solution:**
 
-# ROS Tutorials
+# ROS 2 Tutorials
 
-Please finish beginner level core ROS tutorials 1 to 17 on the ROS official website: 
+We have just switched from ROS 1 to ROS 2, a newer Robot Operating System in 2024 summer. The distribution (version) we are using is Humble Hawksbill (Humble for short). GIX IT has installed ROS 2 on all 8 laptops in the robotics lab. Log in with your own NETID to complete the labs. 
 
-**https://wiki.ros.org/ROS/Tutorials**. It is also where you can always look back for resources if you have any questions on ROS libraries and usages. Getting familiar with these ROS concepts will be very useful in your following studies.
+
+Please finish beginner level core ROS 2 tutorials on the ROS 2 Documentation page: 
+
+* [Beginner: CLI tools](https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools.html)
+* [Beginner: Client libraries (Python Required, C++ Recommended)](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries.html)
+
+It is also where you can always look back for resources if you have any questions on ROS 2 libraries and usages. Getting familiar with these ROS 2 concepts will be very useful in your following studies.
 
 ## 2.1 Installing and Configuring Your ROS Environment
 
@@ -73,7 +79,7 @@ Following tutorial 3 and 4, please provide a screenshot of the list of files in 
 
 Please answer the following questions:
 
-1. How to run the ROS master. FOR ROS2: DISCOVERY SERVER
+1. How to run the ROS master. FOR ROS 2: DISCOVERY SERVER
 
    **Solution:**
 
