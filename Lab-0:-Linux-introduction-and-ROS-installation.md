@@ -1,19 +1,17 @@
-# Linux Exercise
+# 1. Linux Exercise
 
 All the details of Linux you need are in the slides. Now we will use Linux for practice. Type the command you use for each problem. Each solution should be **one single** command. 
 
-1. Create a directory inside your home directory named Tech516Lab0.
+1. Create a directory inside your home directory named TECHIN516Lab0.
 
    **Solution:**
 
 2. Download the file
 [lab0_linux.zip](https://github.com/user-attachments/files/16619690/lab0_linux.zip)
- and save it into your new Tech516Lab0 directory.
+ and save it into your new TECHIN516Lab0 directory.
 
-   Unzip the '.zip file':
-   ```bash
-   unzip lab0_linux.zip
-   ```
+  	Unzip the '.zip file':
+   ```bash unzip lab0_linux.zip```
 
 3. Assume you are in the *lab0_linux* directory, Copy the file *car_brain.py* from the current directory to the *src* subdirectory.
 
@@ -50,7 +48,7 @@ All the details of Linux you need are in the slides. Now we will use Linux for p
 
     **Solution:**
 
-# ROS 2 Tutorials
+# 2. ROS 2 Tutorials
 
 We have just switched from ROS 1 to ROS 2, a newer Robot Operating System in 2024 summer. The distribution (version) we are using is Humble Hawksbill (Humble for short). GIX IT has installed ROS 2 on all 8 laptops in the robotics lab. Log in with your own NETID to complete the labs. 
 
@@ -62,87 +60,98 @@ Please finish beginner level core ROS 2 tutorials on the ROS 2 Documentation pag
 
 It is also where you can always look back for resources if you have any questions on ROS 2 libraries and usages. Getting familiar with these ROS 2 concepts will be very useful in your following studies.
 
-## 2.1 Installing and Configuring Your ROS Environment
+## 2.1 Beginner: CLI Tools
 
-Please follow the instructions in tutorial 1 to set up your ROS environment and create a ROS workspace for catkin. Please take a screenshot for "echo $ROS_PACKAGE_PATH".
-**Your screenshot is shown below**:
+Follow the instructions in this section to learn about some basic command line interface (CLI) tools. 
 
-## 2.2 Navigating the ROS Filesystem
+### a. Configuring environment
 
-After soucing the setup.bash in your workspacex, please take a screen-shot of you using **rospack**, **roscd** and **rosls** and their results.Your screenshot is shown below: 
+Sourcing is one of the most important yet forgotten task when completing labs. Learn how to source and when to source. 
 
-## 2.3 Creating and Building a ROS package
+Take a screenshot of running: ```printenv | grep -i ROS```. 
 
-Following tutorial 3 and 4, please provide a screenshot of the list of files in the src folder in the catkin workspace:
+**Solution:**
+   
+### b. Using turtlesim, ros2, and rqt
 
-## 2.4 Understanding ROS Nodes
+Use the node "turtlesim\_node" and "turtle\_teleop\_key" to draw a path of your first initial and take a screenshot.
 
-Please answer the following questions:
+**Solution:**
 
-1. How to run the ROS master. FOR ROS 2: DISCOVERY SERVER
+### c. Understanding nodes
 
-   **Solution:**
+Take a screenshot of your output of a list of subscribers, publishers, services, and actions.
 
-2. How to run the turtlesim_node.
+**Solution:**
 
-   **Solution:**
+### d. Understanding topics
 
-3. How to check the list of running ROS nodes.
+Take a screenshot of your rqt graph when teleoping the turtle. 
 
-   **Solution:**
+**Solution:**
 
-## 2.5 Understanding ROS Topics
+### e. Understanding services
 
-1. Use the node "turtlesim_node" and "turtle_teleop_key" to draw a path of your choice and take a screenshot. Your screenshot is shown below:
+Figure out how to use the /kill service and use it to remove the second turtle you created in this section. Please write down the command:
 
-2. Please briefly explain what is ROS topic, what is ROS message, their relationship and how to check the type of topic.
+**Solution:**
 
-## 2.6 Understanding ROS Services and Parameters
+### f. Understanding parameters
 
-1. Use the spawn service in turtlesim_node to create a new turtle at **(x,y) = 2, 3; theta = 0.5; name = "turtleNo2"** and take a screenshot of TurtleSim window:
+Take a screenshot of all of /turtlesim node's current parameter values.
 
-2. Figure out how to use the /kill service and use it to remove the turtle you created in the question 1. Please write down the command:
+**Solution:**
 
-## 2.7 Using roslaunch
+### g. Understanding actions
 
-There is an example launch file in the Lab0.zip. Check the content and roslaunch it. Please explain what does the launch file do? What are the benefits of using launch files/roslaunch?
+### h. Using rqt_console to view logs
 
-**Answer:**
+### i. Launching nodes
 
-## 2.8 Creating a ROS msg and srv
+Take a screenshot of running the multi sim launch file, then answer the question: what does the launch file do? What are the benefits of using launch files/roslaunch?
 
-As we have learned ROS messages and ROS services, here we will learn how to write customized messages and services. 
+**Solution:**
 
-1. Please follow the tutorial to create a msg file named Num in the beginner_tutorials package. Modify the package.xml and CMakeLists.txt, and provide a screenshot of the result of 
-   ```bash
-   rosmsg show Num
-   ```
+### j. Recording and playing back data
 
-2. Follow the tutorial to create a srv named AddTwoInts in beginner_tutorials. Then provide a screenshot of the result of 
-   ```bash
-   rossrv show beginner_tutorials/AddTwoInts
-   ```
+Record data of all topics for around 10 seconds. After this step, take a screenshot of the info of your recorded bag file ```ros2 bag info <bag_file_name>```:
 
-## 2.9 Writing a Simple Publisher and Subscriber (Python)
+**Solution:**
+
+## 2.2 Beginner: Client libraries
+
+Follow the instructions in this section to learn about some useful client libraries. 
+
+### k. Using colcon to build packages
+
+Make sure you follow the tutorials carefully. The created directory and workspace will be used for the entire quarter. Might also be a good idea to back up the directory just in case you want to switch laptop or the workspace corrupted. 
+
+### l. Creating a workspace
+
+### m. Creating a package
+
+### n. Writing a simple publisher and subscriber (Python)
 
 Please briefly explain what does the sample codes do? What are the names of the publisher and subscriber nodes? What's name of the topic? What's the topic type?
 
-**Answer:**
+When you are done, open a new window, echo the topic that is published/subscribed by the nodes and take a screenshot:
 
-## 2.10 Examining the Simple Publisher and Subscriber
+**Solution:**
 
-After running the two nodes, let's do one more step. Open a new window, echo the topic that is published/subscribed by the nodes and take a screenshot:
-
-## 2.11 Writing a Simple Service and Client (Python)
+### o. Writing a simple service and client (Python)
 
 What's name of the service? What's the service type?
 
 **Answer:**
 
-## 2.12 Examining the Simple Service and Client
+### p. Creating custom msg and srv files
 
-After finishing the tutorial, you will have an idea about how the server and client works. When you write your own service, you may want to examine that your service runs properly before writing the client. As the add_two_ints_server is running, try to examine that service runs as expected using 2 plus 3 as a test case and take a screenshot. (Hint: use rosservice)
+Take a screenshot of running ```ros2 interface show tutorial_interfaces/srv/AddThreeInts```.
 
-## 2.13 Recording and playing back data
+**Answer:**
 
-Follow the tutorial 17, record data of all topics for around 10 seconds. After this step, please take a screenshot of the info of your recorded bag file:
+### q. (READ) Implementing custom interfaces 
+
+### r. (READ) Using parameters in a class (Python)
+
+### s. (READ) Using ros2doctor to identify issues
