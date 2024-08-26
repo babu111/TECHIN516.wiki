@@ -1,8 +1,10 @@
-## Understanding ROS Nodes
+## Understanding Discovery Server
 
-Please answer the following questions:
+Take a look at this section from the ROS 2 tutorial: https://docs.ros.org/en/humble/Tutorials/Advanced/Discovery-Server/Discovery-Server.html 
 
-1. How to run the ROS 2 DISCOVERY SERVER?
+Please answer the following question:
+
+1. In simple words, why are we interested in using the discovery server?
 
    **Solution:**
 
@@ -12,10 +14,13 @@ Please answer the following questions:
 ## 1. Gazebo introduction
 
 Gazebo is a high-fidelity 3D simulator stemming from the need to simulate robots in various environments and conditions.
+
+Install Gazebo for ROS 2: https://classic.gazebosim.org/tutorials?tut=ros2_installing&cat=connect_ros
+
 Execute the following line in a terminal:
 
 ```bash
-roslaunch gazebo_ros empty_world.launch world_name:=worlds/cafe.world
+ros2 launch gazebo_ros gazebo.launch.py world:=worlds/cafe.world
 ```
 
 As you may see in this example, Gazebo simulates a cafe with different objects, from simple shapes to complex models that are governed by dynamic and static properties as well as physics constraints. Now let's add a robot. 
@@ -25,8 +30,7 @@ As you may see in this example, Gazebo simulates a cafe with different objects, 
 This method uses a small python script called spawn_model to make a service call request to the gazebo_ros ROS node (named simply "gazebo" in the rostopic namespace) to add a custom URDF into Gazebo. The spawn_model script is located within the gazebo_ros package. Open a new termianl and use this script in the following way:
 
 ```bash
-roscd turtlebot3_description/urdf/
-rosrun gazebo_ros spawn_model -urdf -file turtlebot3_burger.urdf.xacro -x 0 -y 0 -z 1 -model TURTLEBOT3_MODEL 
+ros2 run gazebo_ros spawn_entity.py -entity TURTLEBOT3_MODEL -file $(ros2 pkg prefix turtlebot3_description)/share/turtlebot3_description/urdf/turtlebot3_burger.urdf -x 0 -y 0 -z 1
 ```
 
 **Note**: Normally, we can take advantage of the roslaunch command as we are loading the gazebo world, and add the robot spawning portion to the launch file. The resulting added code would look like the following lines:
@@ -51,17 +55,17 @@ rosrun gazebo_ros spawn_model -urdf -file turtlebot3_burger.urdf.xacro -x 0 -y 0
 
 First, we want to set up the simulation environment to work with the turtlebot3. We will be using a simple world with four walls where the turtlebot3 burger can interact.
 
-1. Select the turtlebot3 model to be burger and use the 'roslaunch' command to spawn a gazebo world with a turtlebot3 in it. 
+1. Select the turtlebot3 model to be burger and use the 'ros2 launch' command to spawn a gazebo world with a turtlebot3 in it. 
 
    ```bash
    export TURTLEBOT3_MODEL=burger
-   roslaunch turtlebot3_gazebo turtlebot3_stage_1.launch
+   ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py
    ```
 
 2. Open a new terminal and try to visualize the robot and its sensors in RViz. 
 
    ```bash
-   rviz rviz
+   ros2 run rviz2 rviz2
    ```
 
 3. Then click on the add button, select RobotModel and add it to the RViz panel.
@@ -72,13 +76,13 @@ First, we want to set up the simulation environment to work with the turtlebot3.
 4. In another terminal, type the following command to visualize the transforms tree. You will notice there is only a transformation between the /odom reference frame and the /base_footprint. The latter represents the point on the floor where the robot is supposed to occupy.
 
    ```bash
-   rosrun rqt_tf_tree rqt_tf_tree
+   ros2 run rqt_tf_tree rqt_tf_tree
    ```
 
 5. In a new terminal you will bring up a full robot model with all its transformations. 
 
    ```bash
-   roslaunch turtlebot3_bringup turtlebot3_remote.launch
+   ros2 launch turtlebot3_bringup turtlebot3_state_publisher.launch.py
    ```
 
    After that, you can retry the rqt_tf_tree command and expect to see the following:
@@ -94,6 +98,8 @@ First, we want to set up the simulation environment to work with the turtlebot3.
 [Image: rviz visualization]
 
 Now that the robot is fully brought up and functioning in simulation, we will go through the examples available with the turtlebot3 package.
+
+# Above Updated as of 8/26/2024
 
 ## 3. Running turtlebot3 examples
 
