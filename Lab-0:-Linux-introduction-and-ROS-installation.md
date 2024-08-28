@@ -46,38 +46,26 @@ Follow the instructions in this section to learn about some basic command line i
 Sourcing is one of the most important yet forgotten task when completing labs. Learn how to source and when to source. 
 
 Take a screenshot of running: ```printenv | grep -i ROS```. 
-
-**Solution:**
    
 ### b. Using turtlesim, ros2, and rqt
 
 Use the node "turtlesim\_node" and "turtle\_teleop\_key" to draw a path of your first initial and take a screenshot.
 
-**Solution:**
-
 ### c. Understanding nodes
 
 Take a screenshot of your output of a list of subscribers, publishers, services, and actions.
-
-**Solution:**
 
 ### d. Understanding topics
 
 Take a screenshot of your rqt graph when teleoping the turtle. 
 
-**Solution:**
-
 ### e. Understanding services
 
 Figure out how to use the /kill service and use it to remove the second turtle you created in this section. Please write down the command:
 
-**Solution:**
-
 ### f. Understanding parameters
 
 Take a screenshot of all of /turtlesim node's current parameter values.
-
-**Solution:**
 
 ### g. Understanding actions
 
@@ -87,19 +75,15 @@ Take a screenshot of all of /turtlesim node's current parameter values.
 
 Take a screenshot of running the multi sim launch file, then answer the question: what does the launch file do? What are the benefits of using launch files/roslaunch?
 
-**Solution:**
-
 ### j. Recording and playing back data
 
 Record data of all topics for around 10 seconds. After this step, take a screenshot of the info of your recorded bag file ```ros2 bag info <bag_file_name>```:
-
-**Solution:**
 
 ## 2.2 Beginner: Client libraries
 
 Follow the instructions in this section to learn about some useful client libraries. 
 
-### k. Using colcon to build packages
+### k. Using `colcon` to build packages
 
 Make sure you follow the tutorials carefully. The created directory and workspace will be used for the entire quarter. Might also be a good idea to back up the directory just in case you want to switch laptop or the workspace corrupted. 
 
@@ -113,19 +97,13 @@ Please briefly explain what does the sample codes do? What are the names of the 
 
 When you are done, open a new window, echo the topic that is published/subscribed by the nodes and take a screenshot:
 
-**Solution:**
-
 ### o. Writing a simple service and client (Python)
 
 What's name of the service? What's the service type?
 
-**Answer:**
-
 ### p. Creating custom msg and srv files
 
 Take a screenshot of running ```ros2 interface show tutorial_interfaces/srv/AddThreeInts```.
-
-**Answer:**
 
 ### q. (READ) Implementing custom interfaces 
 
