@@ -1,6 +1,4 @@
-# Sensors in ROS
-
-## 1. Gazebo introduction
+# 1. Gazebo introduction
 
 Gazebo is a high-fidelity 3D simulator stemming from the need to simulate robots in various environments and conditions.
 
@@ -40,7 +38,7 @@ ros2 run gazebo_ros spawn_entity.py -entity TURTLEBOT3_MODEL -file $(ros2 pkg pr
 
 **Deliverable: Take a screenshot of the modified cafe.world with your pillar in it.**
 
-## 2. Setting up the working environment
+# 2. Setting up the working environment
 
 First, we want to set up the simulation environment to work with the turtlebot3. We will be using a simple world with four walls where the turtlebot3 burger can interact.
 
@@ -90,7 +88,7 @@ Now that the robot is fully brought up and functioning in simulation, we will go
 
 # Above Updated as of 8/26/2024
 
-## 3. Running turtlebot3 examples
+# 3. Running turtlebot3 examples
 
 You have spawned the robot in a Gazebo simulation, just in case you closed them, you need to open two terminals and type:
 
@@ -160,7 +158,7 @@ https://emanual.robotis.com/docs/en/platform/turtlebot3/basic_examples/#basic-ex
       2. Where is the data used in the code?
    2. Describe how the code can perform different shapes (turn different angles). How is the information from the sensors used?
 
-## 4. Sensors
+# 4. Sensors
 
 In this section, we will take a closer look at the information coming from odometry and the LiDAR sensor. We will use the patrol example and create a node which subscribes to the /odom topic to plot the position of the robot throughout the patrol behavior. Additionally, we will create a new node that subscribes to the /scan topic, and moves the robot towards an object that is close by.
 
