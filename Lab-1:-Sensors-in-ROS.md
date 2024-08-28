@@ -1,14 +1,3 @@
-## Understanding Discovery Server
-
-Take a look at this section from the ROS 2 tutorial: https://docs.ros.org/en/humble/Tutorials/Advanced/Discovery-Server/Discovery-Server.html 
-
-Please answer the following question:
-
-1. In simple words, why are we interested in using the discovery server?
-
-   **Solution:**
-
-
 # Sensors in ROS
 
 ## 1. Gazebo introduction
