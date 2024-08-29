@@ -47,7 +47,7 @@ ros2 run gazebo_ros spawn_entity.py -entity TURTLEBOT3_MODEL -file $(ros2 pkg pr
 
 [Image: An illustration of creating a model in gazebo]
 
-2. Once you have created your pillar model, you can save it (full path: ~/catkin_ws/src/turtlebot3_simulations/turtlebot3_gazebo/models). This will allow you to insert the object with its customized properties in new worlds. If you open this folder you will see a new folder called like the object you created, and it will contain two files: model.config and model.sdf
+2. Once you have created your pillar model, you can save it. This will allow you to insert the object with its customized properties in new worlds. If you open this folder you will see a new folder called like the object you created, and it will contain two files: model.config and model.sdf
 
 **Deliverable: Take a screenshot of the modified cafe.world with your pillar in it.**
 
