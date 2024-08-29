@@ -1,13 +1,30 @@
 # 1. Gazebo introduction
 
-Gazebo is a high-fidelity 3D simulator stemming from the need to simulate robots in various environments and conditions.
+Working in simulations is a very common way to prototype robotic applications. Simulations allow you to play out a huge array of scenarios without needing to organize them in the real world. This allows for iterative testing in potentially dangerous situations like autonomous navigation and human-robotic interactions. Simulations allow you to generate huge amounts of data quickly for reinforcement learning and AI applications. It also allows you to focus on software and controls without worrying about the underlying hardware. This best practice allows teams to work in parallel on the many facets of robotic applications. Common simulation platforms include Unity, Unreal Engine, Nvidia Omniverse, and Gazebo. Gazebo is the default simulation environment for ROS so that is what we will begin with. Many of the same lessons apply to the other platforms.
 
-Install Gazebo for ROS 2: https://classic.gazebosim.org/tutorials?tut=ros2_installing&cat=connect_ros
+Begin by installing gazebo for ROS2 Humble: 
 
-Execute the following line in a terminal:
+```bash
+sudo apt update && sudo apt install -y ros-humble-gazebo-*
+```
+
+Execute the following line in a terminal to open a demo simulated environment:
 
 ```bash
 ros2 launch gazebo_ros gazebo.launch.py world:=worlds/cafe.world
+```
+
+If the environment doesn't launch for you, you may need to run this script to set some environment variables:
+
+```bash
+. /usr/share/gazebo/setup.sh
+```
+
+you can add this to your `.bashrc` to avoid re-running this in every terminal:
+
+```bash
+echo ". /usr/share/gazebo/setup.sh" >> ~/.bashrc
+source ~/.bashrc
 ```
 
 As you may see in this example, Gazebo simulates a cafe with different objects, from simple shapes to complex models that are governed by dynamic and static properties as well as physics constraints. Now let's add a robot. 
@@ -20,7 +37,7 @@ This method uses a small python script called spawn_model to make a service call
 ros2 run gazebo_ros spawn_entity.py -entity TURTLEBOT3_MODEL -file $(ros2 pkg prefix turtlebot3_description)/share/turtlebot3_description/urdf/turtlebot3_burger.urdf -x 0 -y 0 -z 1
 ```
 
-**Note**: Normally, we can take advantage of the roslaunch command as we are loading the gazebo world, and add the robot spawning portion to the launch file. The resulting added code would look like the following lines:
+**Note**: Normally, we can take advantage of the `ros2 launch` command as we are loading the gazebo world, and add the robot spawning portion to the launch file. The resulting added code would look like the following lines:
 
 ![Lab 1 Gazebo](https://github.com/user-attachments/assets/aa3bdccc-572d-4e13-8bd5-1448da93d36a)
 
