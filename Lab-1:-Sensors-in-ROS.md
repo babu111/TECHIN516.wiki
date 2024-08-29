@@ -45,30 +45,28 @@ ros2 run gazebo_ros spawn_entity.py -entity TURTLEBOT3_MODEL -file $(ros2 pkg pr
 
 ![image](https://github.com/user-attachments/assets/69d06c1b-7422-40ae-b3c6-68548c84442f)
 
-[Image: An illustration of creating a model in gazebo]
-
 2. Once you have created your pillar model, you can save it. This will allow you to insert the object with its customized properties in new worlds. If you open this folder you will see a new folder called like the object you created, and it will contain two files: model.config and model.sdf
 
 **Deliverable: Take a screenshot of the modified cafe.world with your pillar in it.**
 
 # 2. Setting up the working environment
 
-First, we want to set up the simulation environment to work with the turtlebot3. We will be using a simple world with four walls where the turtlebot3 burger can interact.
+First, we want to set up the simulation environment to work with the turtlebot3. The robot needs to either be connected in simulation or in the real world for information to be registered in ROS. 
 
 1. Select the turtlebot3 model to be burger and use the 'ros2 launch' command to spawn a gazebo world with a turtlebot3 in it. 
 
-   ```bash
-   export TURTLEBOT3_MODEL=burger
-   ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py
-   ```
+    ```bash
+    export TURTLEBOT3_MODEL=burger
+    ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py
+    ```
 
-2. Open a new terminal and try to visualize the robot and its sensors in RViz. 
+2. Open a new terminal and try to visualize the robot and its sensors in RViz. RViz is not a simulation environment. It is a tool for inspecting and visualizing information from different topics and parameters. For example, it can be used to visualize sensor data, robot body positions, planned paths, etc.
 
-   ```bash
-   ros2 run rviz2 rviz2
-   ```
+    ```bash
+    ros2 run rviz2 rviz2
+    ```
 
-3. Then click on the add button, select RobotModel and add it to the RViz panel.
+3. Information has to be added manually to the default RViz configuration. Click on the add button, select "RobotModel" and add it to the RViz panel. Click on the drop down arrow next to "RobotModel" and find the "Description Topic" sub field. Click to the right of that field to select the ROS topic to visualize data from. Finally set the "Fixed Frame" of RViz to "base_link" in order to set the transformation relationship between the robot's body and the RViz grid. 
 
    Note: At this point, you will find errors related to failure to map from odom to base_link, wheel_right, wheel_left.
    If you take a closer look at the launch file for the gazebo world, and inspect what nodes are brought up by it, you will realize that the robot that has been spawned is only the footprint of one. To interact with variables like velocity of sensor information, we need to bring up all the necessary topics and nodes through the robot_state_publisher.
@@ -89,17 +87,7 @@ First, we want to set up the simulation environment to work with the turtlebot3.
 
 ![image](https://github.com/user-attachments/assets/f49df324-f19b-4071-ad98-8692eb054c49)
 
-[Image: rqt_tf_tree]
-
-**Note**: If your rviz visualization has no robot, you can change the fixed frame to "odom", at this point the robot should be visualized in RViz.
-
-![image](https://github.com/user-attachments/assets/fe6dc2ee-5720-4235-bbbb-e4101267cb69)
-
-[Image: rviz visualization]
-
 Now that the robot is fully brought up and functioning in simulation, we will go through the examples available with the turtlebot3 package.
-
-# Above Updated as of 8/26/2024
 
 # 3. Running turtlebot3 examples
 
