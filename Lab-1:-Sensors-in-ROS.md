@@ -37,11 +37,7 @@ This method uses a small python script called spawn_model to make a service call
 ros2 run gazebo_ros spawn_entity.py -entity TURTLEBOT3_MODEL -file $(ros2 pkg prefix turtlebot3_description)/share/turtlebot3_description/urdf/turtlebot3_burger.urdf -x 0 -y 0 -z 1
 ```
 
-**Note**: Normally, we can take advantage of the `ros2 launch` command as we are loading the gazebo world, and add the robot spawning portion to the launch file. The resulting added code would look like the following lines:
-
-![Lab 1 Gazebo](https://github.com/user-attachments/assets/aa3bdccc-572d-4e13-8bd5-1448da93d36a)
-
-[Image: illustration of the launch file]
+**Note**: Normally, we can take advantage of the `ros2 launch` command as we are loading the gazebo world, and add the robot spawning portion to the launch file.
 
 ### 1.2 Creating object models in Gazebo
 
