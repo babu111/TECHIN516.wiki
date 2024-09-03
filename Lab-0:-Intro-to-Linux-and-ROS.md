@@ -35,9 +35,9 @@ Now that you have a working Linux environment, we're going to practice using the
     
 8. Delete the files `tobedelete1.txt` and `tobedelete2.txt`.
     
-9. Self Discovery: You can use a * (asterisk) as a "wild-card" character to specify a group of files. For example, `*foo` means all files whose names end with foo, and `foo*` means all files whose names begin with foo. You can use a wildcard in the middle of a file name, such as foo*bar for all files that start with foo and end with bar. List all `.py` and `.txt` files in the current directory. Note that the `ls` command can accept more than one parameter for what files you want it to list.
+9. You can use a * (asterisk) as a "wild-card" character to specify a group of files. For example, `*foo` means all files whose names end with foo, and `foo*` means all files whose names begin with foo. You can use a wildcard in the middle of a file name, such as foo*bar for all files that start with foo and end with bar. List all `.py` and `.txt` files in the current directory. Note that the `ls` command can accept more than one parameter for what files you want it to list.
     
-10. Self Discovery: What command can output the contents of a file to the terminal? Please use that command to output the contents of the file `CMakeLists.txt` and redirect the output to a new file called `redirection.txt`. Record the single command.
+10. What command can output the contents of a file to the terminal? Please use that command to output the contents of the file `CMakeLists.txt` and redirect the output to a new file called `redirection.txt`. Record the single command.
     
 11. How many lines in the file `CMakeLists.txt` containing the word `cpp`?
 
