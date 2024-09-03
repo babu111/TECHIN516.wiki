@@ -53,7 +53,7 @@ Please finish beginner level core ROS 2 tutorials on the ROS 2 Documentation pag
 
 It is also where you can always look back for resources if you have any questions on ROS 2 libraries and usages. Getting familiar with these ROS 2 concepts will be very useful in your following studies.
 
-## 2.1 Beginner: CLI Tools
+## 3.1 Beginner: CLI Tools
 
 Follow the instructions in this section to learn about some basic command line interface (CLI) tools. 
 
@@ -95,7 +95,7 @@ Take a screenshot of running the multi sim launch file, then answer the question
 
 Record data of all topics for around 10 seconds. After this step, take a screenshot of the info of your recorded bag file ```ros2 bag info <bag_file_name>```:
 
-## 2.2 Beginner: Client libraries
+## 3.2 Beginner: Client libraries
 
 Follow the instructions in this section to learn about some useful client libraries. 
 
