@@ -19,7 +19,7 @@ Begin by choosing a method and sign into Ubuntu
 
 Now that you have a working Linux environment, we're going to practice using the terminal to navigate your computer and manipulate files and data. All the details you need should be included in the class slides. Additionally there are countless great resources for learning Linux online. Create a lab report document with your name, date, lab number, and solutions. For each of the Linux questions below, record the command line used to perform each step. Each solution should be **one single** command.
 
-1. Open the terminal and clone this repo.
+1. Open the terminal and clone this repo into your home directory.
 
 2. Change the directory to the `lab0` subdirectory of this repo.
 
