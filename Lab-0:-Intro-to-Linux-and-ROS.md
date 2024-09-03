@@ -43,7 +43,7 @@ Now that you have a working Linux environment, we're going to practice using the
 
 # 3. ROS 2 Tutorials
 
-We have just switched from ROS 1 to ROS 2, a newer Robot Operating System in 2024 summer. The distribution (version) we are using is Humble Hawksbill (Humble for short). GIX IT has installed ROS 2 on all 8 laptops in the robotics lab. Log in with your own NETID to complete the labs. 
+If you are using the lab laptops, the desktop version of ROS 2 Humble has been installed for you. If you are using your own device, you will need to [follow the instructions to download the recommended desktop installation](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html).
 
 
 Please finish beginner level core ROS 2 tutorials on the ROS 2 Documentation page: 
