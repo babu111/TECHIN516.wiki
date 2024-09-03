@@ -1,31 +1,45 @@
-# 1. Linux Exercise
+# 1. Computer setup
 
-All the details of Linux you need are in the slides. Now we will use Linux for practice. Create a lab report document with your name, date, lab number, and solutions. For each of the Linux questions below, record the command line used to perform each step. Each solution should be **one single** command. 
+Welcome to TECHIN 516 Robotics Lab 1! We will be using this Github repo and wiki to work through a series of labs to practice base skills working with robots. The instructions and code in this repo assume you are working on the Ubuntu 22.04 operating system with ROS 2 Humble Hawksbill. To use Ubuntu 22 you have a couple options based on the computer you have: 
+
+| Method | Intel Mac | Arm Mac | Intel Windows | Arm Windows | Lab Laptops |
+| - | - | - | - | - | - | 
+| Dual-boot | yes | no | yes | no | Ubuntu already installed |
+| Virtual Machine | yes | [yes](https://uwnetid.sharepoint.com/:w:/r/sites/gix/Shared%20Documents/Shared%20Externally/Shared%20with%20Student%20IT%20Employees/Course%20Resources/TECHIN%20514%20-%20Hardware%20%26%20Software%20Lab%20-%20Robotics/Installing%20a%20Linux%20VM%20on%20Mac%20M1%20Guide.docx?d=w6db6355a2f2840c39c424867cd2c891a&csf=1&web=1&e=bVffSS) | [yes](https://linux.how2shout.com/how-to-install-ubuntu-22-04-lts-iso-in-virtualbox-vm-to-test-it/) | yes | |
+
+All the code will work most reliably on an operating system that has been installed directly to the machine, either as a stand-alone operating system like the lab laptops or dual-booted on your personal device. 
+
+If you choose to use the lab laptops we suggest storing your work on a personal drive or in the cloud to avoid reliance on specific machines. Sign into the lab laptops with your UW net ID and password.
+
+Virtual machines may not work for everything but it is still beneficial to run your own Linux environment to allow you to experiment with the concepts and code at home. 
+
+Begin by choosing a method and sign into Ubuntu 
+
+# 2. Linux Exercises
+
+Now that you have a working Linux environment, we're going to practice using the terminal to navigate your computer and manipulate files and data. All the details you need should be included in the class slides. Additionally there are countless great resources for learning Linux online. Create a lab report document with your name, date, lab number, and solutions. For each of the Linux questions below, record the command line used to perform each step. Each solution should be **one single** command.
 
 1. Create a directory inside your home directory named `TECHIN516Lab0`.
-
-2. Download the file
-[lab0_linux.zip](https://github.com/user-attachments/files/16619690/lab0_linux.zip)
- and save it into your new `TECHIN516Lab0` directory. Unzip the file inside the same directory.
-
-3. Assume you are in the *lab0_linux* directory, Copy the file `car_brain.py` from the current directory to the `src` subdirectory.
-
+    
+2. Download the file [lab0_linux.zip](https://github.com/user-attachments/files/16619690/lab0_linux.zip) and save it into your new `TECHIN516Lab0` directory. Unzip the file inside the same directory.
+    
+3. Assume you are in the _lab0_linux_ directory, Copy the file `car_brain.py` from the current directory to the `src` subdirectory.
+    
 4. List the files in the `lab0` directory, in "long listing format".
-
+    
 5. List all files, including hidden files, in the `src` directory, in reverse alphabetical order and long listing format.
-
+    
 6. Rename the file `move_car.py` to `MoveCar.py`. Hint: using `mv`.
-
+    
 7. Delete the files `tobedelete1.txt` and `tobedelete2.txt`.
-
-8. Self Discovery: You can use a * (asterisk) as a "wild-card" character to specify a group of files. For example, `*foo` means all files whose names end with foo, and `foo*` means all files whose names begin with foo. You can use a wildcard in the middle of a file name, such as foo*bar for all files that start with foo and end with bar.
-List all `.py` and `.txt` files in the current directory. Note that the `ls` command can accept more than one parameter for what files you want it to list.  
-
-9. Self Discovery: What command can output the contents of a file to the terminal? Please use that command to  output the contents of the file `CMakeLists.txt` and redirect the output to a new file called `redirection.txt`. Record the single command.
-
+    
+8. Self Discovery: You can use a * (asterisk) as a "wild-card" character to specify a group of files. For example, `*foo` means all files whose names end with foo, and `foo*` means all files whose names begin with foo. You can use a wildcard in the middle of a file name, such as foo*bar for all files that start with foo and end with bar. List all `.py` and `.txt` files in the current directory. Note that the `ls` command can accept more than one parameter for what files you want it to list.
+    
+9. Self Discovery: What command can output the contents of a file to the terminal? Please use that command to output the contents of the file `CMakeLists.txt` and redirect the output to a new file called `redirection.txt`. Record the single command.
+    
 10. How many lines in the file `CMakeLists.txt` containing the word `cpp`?
 
-# 2. ROS 2 Tutorials
+# 3. ROS 2 Tutorials
 
 We have just switched from ROS 1 to ROS 2, a newer Robot Operating System in 2024 summer. The distribution (version) we are using is Humble Hawksbill (Humble for short). GIX IT has installed ROS 2 on all 8 laptops in the robotics lab. Log in with your own NETID to complete the labs. 
 
