@@ -19,25 +19,27 @@ Begin by choosing a method and sign into Ubuntu
 
 Now that you have a working Linux environment, we're going to practice using the terminal to navigate your computer and manipulate files and data. All the details you need should be included in the class slides. Additionally there are countless great resources for learning Linux online. Create a lab report document with your name, date, lab number, and solutions. For each of the Linux questions below, record the command line used to perform each step. Each solution should be **one single** command.
 
-1. Create a directory inside your home directory named `TECHIN516Lab0`.
+1. Open the terminal and clone this repo.
+
+2. Change the directory to the `lab0` subdirectory of this repo.
+
+3. Unzip the file `lab0_linux.zip` inside the same directory.
     
-2. Download the file [lab0_linux.zip](https://github.com/user-attachments/files/16619690/lab0_linux.zip) and save it into your new `TECHIN516Lab0` directory. Unzip the file inside the same directory.
+4. Assume you are in the `lab0_linux` directory, Copy the file `car_brain.py` from the current directory to the `src` subdirectory.
     
-3. Assume you are in the _lab0_linux_ directory, Copy the file `car_brain.py` from the current directory to the `src` subdirectory.
+5. List the files in the `lab0` directory, in "long listing format".
     
-4. List the files in the `lab0` directory, in "long listing format".
+6. List all files, including hidden files, in the `src` directory, in reverse alphabetical order and long listing format.
     
-5. List all files, including hidden files, in the `src` directory, in reverse alphabetical order and long listing format.
+7. Rename the file `move_car.py` to `MoveCar.py`. Hint: using `mv`.
     
-6. Rename the file `move_car.py` to `MoveCar.py`. Hint: using `mv`.
+8. Delete the files `tobedelete1.txt` and `tobedelete2.txt`.
     
-7. Delete the files `tobedelete1.txt` and `tobedelete2.txt`.
+9. Self Discovery: You can use a * (asterisk) as a "wild-card" character to specify a group of files. For example, `*foo` means all files whose names end with foo, and `foo*` means all files whose names begin with foo. You can use a wildcard in the middle of a file name, such as foo*bar for all files that start with foo and end with bar. List all `.py` and `.txt` files in the current directory. Note that the `ls` command can accept more than one parameter for what files you want it to list.
     
-8. Self Discovery: You can use a * (asterisk) as a "wild-card" character to specify a group of files. For example, `*foo` means all files whose names end with foo, and `foo*` means all files whose names begin with foo. You can use a wildcard in the middle of a file name, such as foo*bar for all files that start with foo and end with bar. List all `.py` and `.txt` files in the current directory. Note that the `ls` command can accept more than one parameter for what files you want it to list.
+10. Self Discovery: What command can output the contents of a file to the terminal? Please use that command to output the contents of the file `CMakeLists.txt` and redirect the output to a new file called `redirection.txt`. Record the single command.
     
-9. Self Discovery: What command can output the contents of a file to the terminal? Please use that command to output the contents of the file `CMakeLists.txt` and redirect the output to a new file called `redirection.txt`. Record the single command.
-    
-10. How many lines in the file `CMakeLists.txt` containing the word `cpp`?
+11. How many lines in the file `CMakeLists.txt` containing the word `cpp`?
 
 # 3. ROS 2 Tutorials
 
