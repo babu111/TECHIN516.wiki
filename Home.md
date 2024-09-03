@@ -1,6 +1,6 @@
 # Welcome to the TECHIN516 Wiki!
 
-* [Lab 0: Linux introduction and ROS installation](https://github.com/GIXLabs/TECHIN516/wiki/Lab-0:-Linux-introduction-and-ROS-installation)
+* [Lab 0: Linux introduction and ROS installation](https://github.com/GIXLabs/TECHIN516/wiki/Lab-0:-Intro-to_Linux-and-ROS)
 
 * [Lab 1: Sensors in ROS](https://github.com/GIXLabs/TECHIN516/wiki/Lab-1:-Sensors-in-ROS)
 
