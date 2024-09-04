@@ -127,18 +127,26 @@ In the same gazebo world, run the following examples and record your answers to 
 3. Edit the initial position of the robot to be different from the origin. Run the same command as before (x: 1, y: 1.5, w: -90).
 
 	**Deliverables**
-	**4.1.2:** Describe the motion of the robot with respect to its reference frame and the Gazebo world reference frame.
-	**4.1.3:** Determine the transformation between the Gazebo origin and the robot's new position. How would the instruction look (x, y, w) if it was from the robot's own reference frame.
-	**4.1.4:** Discuss the relevance of absolute and relative reference frames.
+	
+        **4.1.2:** Describe the motion of the robot with respect to its reference frame and the Gazebo world reference frame.
+	
+        **4.1.3:** Determine the transformation between the Gazebo origin and the robot's new position. How would the instruction look (x, y, w) if it was from the robot's own reference frame.
+	
+        **4.1.4:** Discuss the relevance of absolute and relative reference frames.
 
 4. Keep the robot moving to inspect what is happening while in motion to answer the following questions:
 
 	**Deliverables**
-	**4.1.5:** Take a screenshot of the rqt Node Graph with all nodes displayed.
-	**4.1.6:** Which node is responsible for moving the robot?
-	**4.1.7:** What information is being sent to that node to tell it how to move?
-	**4.1.8:** What information is needed for translation versus rotation? 
-	**4.1.9:** Take a screenshot of a terminal echoing the topic used to move the robot.
+	
+        **4.1.5:** Take a screenshot of the rqt Node Graph with all nodes displayed.
+	
+        **4.1.6:** Which node is responsible for moving the robot?
+	
+        **4.1.7:** What information is being sent to that node to tell it how to move?
+	
+        **4.1.8:** What information is needed for translation versus rotation? 
+	
+        **4.1.9:** Take a screenshot of a terminal echoing the topic used to move the robot.
 
 ## 4.2 Patrol
 
@@ -155,9 +163,12 @@ In the same gazebo world, run the following examples and record your answers to 
 2. Try a handful of different movements to understand how this example works. 
 
 	**Deliverables**
-	**4.2.1:** Inspect the code for the server node. What are the topics used in the subscriber? What is the message type?
-	**4.2.2:** How does the server use those messages?
-	**4.2.3:** Describe how data from the sensors are used?
+	
+        **4.2.1:** Inspect the code for the server node. What are the topics used in the subscriber? What is the message type?
+	
+        **4.2.2:** How does the server use those messages?
+	
+        **4.2.3:** Describe how data from the sensors are used?
 
 # 5. Plotting Turtlebot Sensor Data
 
@@ -176,9 +187,12 @@ We will now begin using sensor data in code. All code should be located in ROS p
 4. Plot the odometry of the robot as you run the patrol example again with a radius of 1.
 
 	**Deliverables**
-	**5.1:** Describe the behavior of the robot in terms of inaccuracies associated with odomtry. What do you observe about the ending position and orientation of the robot?
-	**5.2:** How does the shape traversed compare to the original input instructions?
-	**5.3:** Take a screenshot of your plot.
+	
+        **5.1:** Describe the behavior of the robot in terms of inaccuracies associated with odomtry. What do you observe about the ending position and orientation of the robot?
+	
+        **5.2:** How does the shape traversed compare to the original input instructions?
+	
+        **5.3:** Take a screenshot of your plot.
 
 5. Record a rosbag to record the odometry data while you run the patrol example 5 more times with a radius of 1.
 
