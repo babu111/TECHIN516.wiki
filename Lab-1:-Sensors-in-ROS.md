@@ -126,9 +126,9 @@ In the same gazebo world, run the following examples and record your answers to 
 
 3. Edit the initial position of the robot to be different from the origin. Run the same command as before (x: 1, y: 1.5, w: -90).
 
-	**Deliverables**
+**Deliverables**
 	
-        **4.1.2:** Describe the motion of the robot with respect to its reference frame and the Gazebo world reference frame.
+**4.1.2:** Describe the motion of the robot with respect to its reference frame and the Gazebo world reference frame.
 	
         **4.1.3:** Determine the transformation between the Gazebo origin and the robot's new position. How would the instruction look (x, y, w) if it was from the robot's own reference frame.
 	
