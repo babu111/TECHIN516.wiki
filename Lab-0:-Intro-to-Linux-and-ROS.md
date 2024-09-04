@@ -57,72 +57,74 @@ It is also where you can always look back for resources if you have any question
 
 Follow the instructions in this section to learn about some basic command line interface (CLI) tools. 
 
-### a. Configuring environment
+1. Configuring environment
 
-Sourcing is one of the most important yet forgotten task when completing labs. Learn how to source and when to source. 
+    Sourcing is one of the most important yet forgotten task when completing labs. Learn how to source and when to source. 
 
-Take a screenshot of running: ```printenv | grep -i ROS```. 
+    **Deliverable 3.1.1:** Take a screenshot of running: ```printenv | grep -i ROS```. 
    
-### b. Using turtlesim, ros2, and rqt
+2. Using turtlesim, ros2, and rqt
 
-Use the node "turtlesim\_node" and "turtle\_teleop\_key" to draw a path of your first initial and take a screenshot.
+    **Deliverable 3.1.2:** Use the node "turtlesim\_node" and "turtle\_teleop\_key" to draw a path of your first initial and take a screenshot.
 
-### c. Understanding nodes
+3. Understanding nodes
 
-Take a screenshot of your output of a list of subscribers, publishers, services, and actions.
+    **Deliverable 3.1.3:** Take a screenshot of your output of a list of subscribers, publishers, services, and actions.
 
-### d. Understanding topics
+4. Understanding topics
 
-Take a screenshot of your rqt graph when teleoping the turtle. 
+    **Deliverable 3.1.4:** Take a screenshot of your rqt graph when teleoping the turtle. 
 
-### e. Understanding services
+5. Understanding services
 
-Figure out how to use the /kill service and use it to remove the second turtle you created in this section. Please write down the command:
+    **Deliverable 3.1.5:** Figure out how to use the /kill service and use it to remove the second turtle you created in this section. Please write down the command:
 
-### f. Understanding parameters
+6. Understanding parameters
 
-Take a screenshot of all of /turtlesim node's current parameter values.
+    **Deliverable 3.1.6:** Take a screenshot of all of /turtlesim node's current parameter values.
 
-### g. Understanding actions
+7. Understanding actions
 
-### h. Using rqt_console to view logs
+8. Using rqt_console to view logs
 
-### i. Launching nodes
+9. Launching nodes
 
-Take a screenshot of running the multi sim launch file, then answer the question: what does the launch file do? What are the benefits of using launch files/roslaunch?
+    **Deliverable 3.1.7:** Take a screenshot of running the multi sim launch file, then answer the question: what does the launch file do? What are the benefits of using launch files/roslaunch?
 
-### j. Recording and playing back data
+10. Recording and playing back data
 
-Record data of all topics for around 10 seconds. After this step, take a screenshot of the info of your recorded bag file ```ros2 bag info <bag_file_name>```:
+    **Deliverable 3.1.8:** Record data of all topics for around 10 seconds. After this step, take a screenshot of the info of your recorded bag file ```ros2 bag info <bag_file_name>```:
 
 ## 3.2 Beginner: Client libraries
 
 Follow the instructions in this section to learn about some useful client libraries. 
 
-### k. Using `colcon` to build packages
+1. Using `colcon` to build packages
 
-Make sure you follow the tutorials carefully. The created directory and workspace will be used for the entire quarter. Might also be a good idea to back up the directory just in case you want to switch laptop or the workspace corrupted. 
+    Make sure you follow the tutorials carefully. The created directory and workspace will be used for the entire quarter. Might also be a good idea to back up the directory just in case you want to switch laptop or the workspace corrupted. 
 
-### l. Creating a workspace
+2. Creating a workspace
 
-### m. Creating a package
+3. Creating a package
 
-### n. Writing a simple publisher and subscriber (Python)
+4. Writing a simple publisher and subscriber (Python)
 
-Please briefly explain what does the sample codes do? What are the names of the publisher and subscriber nodes? What's name of the topic? What's the topic type?
+    **Deliverables** 
+    
+    **3.2.1:** Please briefly explain what does the sample codes do? What are the names of the publisher and subscriber nodes? What's name of the topic? What's the topic type?
 
-When you are done, open a new window, echo the topic that is published/subscribed by the nodes and take a screenshot:
+    **3.2.2:** When you are done, open a new window, echo the topic that is published/subscribed by the nodes and take a screenshot:
 
-### o. Writing a simple service and client (Python)
+5. Writing a simple service and client (Python)
 
-What's name of the service? What's the service type?
+    **Deliverable 3.2.3:** What's name of the service? What's the service type?
 
-### p. Creating custom msg and srv files
+6. Creating custom msg and srv files
 
-Take a screenshot of running ```ros2 interface show tutorial_interfaces/srv/AddThreeInts```.
+    **Deliverable 3.2.4:** Take a screenshot of running ```ros2 interface show tutorial_interfaces/srv/AddThreeInts```.
 
-### q. (READ) Implementing custom interfaces 
+7. (READ) Implementing custom interfaces 
 
-### r. (READ) Using parameters in a class (Python)
+8. (READ) Using parameters in a class (Python)
 
-### s. (READ) Using ros2doctor to identify issues
+9. (READ) Using ros2doctor to identify issues
