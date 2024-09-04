@@ -186,9 +186,9 @@ We will now begin using sensor data in code. All code should be located in ROS p
 
 4. Plot the odometry of the robot as you run the patrol example again with a radius of 1.
 
-	**Deliverables**
+    **Deliverables**
 	
-        **5.1:** Describe the behavior of the robot in terms of inaccuracies associated with odomtry. What do you observe about the ending position and orientation of the robot?
+    **5.1:** Describe the behavior of the robot in terms of inaccuracies associated with odomtry. What do you observe about the ending position and orientation of the robot?
 	
         **5.2:** How does the shape traversed compare to the original input instructions?
 	
