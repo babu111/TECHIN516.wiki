@@ -1,16 +1,4 @@
-# Pick and Place tasks using physical robot arm
-
-## Learning Objectives
-
-1. Learn about waypoint generation in robotic arm trajectories and motion planning.
-    
-2. Implement code to perform pick and place tasks in an obstacles-avoiding scenario.
-    
-3. Implement above using the physical robot arm. 
-
-## Pick and Place task with obstacle avoidance
-
-**Deliverables:**
+# 1. Pick and Place tasks using physical robot arm
 
 In this lab, you must showcase your ability to perform tasks using the robot arm through coding. 
 
@@ -18,10 +6,8 @@ In this lab, you must showcase your ability to perform tasks using the robot arm
 
 ![image](https://github.com/user-attachments/assets/e9fb3fd1-2fb1-43c9-ba64-71060db16409)
 
-[Lab8_Setup]
+**Deliverables:**
 
-**Solution:**
+**1.1:** Submit a link to your video of the robot performing the task.
 
-*    **Your video link is:**
-
-*    **Your description is:**
+**1.2:** Describing your demo.
