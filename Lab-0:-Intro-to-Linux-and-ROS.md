@@ -64,7 +64,9 @@ Now that you have a working Linux environment, we're going to practice using the
 | ~ | |
 | > | |
 | >> | |
+| !! | |
 
+Note: see if you can figure out what they do by trying them first, then it's completely OK to Google the answers.
 
 # 3. ROS 2 Tutorials
 
