@@ -2,51 +2,31 @@
 
 As you learned about in the ROS tutorials last week, ROS packages are organized into different "workspaces". At the lowest level, there is the base ROS installation located in your `/opt/ros/humble/` directory. Workspaces extend this code base to include custom packages in a controlled manner. It is generally best practice to isolate the packages needed by different platforms to avoid conflicting versions of libraries or experiment with changes. ROS 2 has advanced tools for sourcing many different workspaces as "overlays", but we're going to start simple with a single workspace dedicated to our turtlebots.
 
-Open the class repo to the `turetlebot_ws` subdirectory. Open the file `install_turtlebot_dependencies.sh` and review the packages that will be downloaded for use by the turtlebots.
+1. Open the class repo to the `turetlebot_ws` subdirectory. Open the file `install_turtlebot_dependencies.sh` and review the packages that will be downloaded for use by the turtlebots.
 
-Run the script to install the packages with:
+2. Run the script to install the packages with:
 
-```bash
-./install_turtlebot_dependencies.sh
-```
+    ```bash
+    ./install_turtlebot_dependencies.sh
+    ```
 
-Note how no new code was added to this local workspace.
+    Many of the packages in the .sh file were installed with `sudo apt install`, this will install them to the "global" base ROS workspace along side the base installation. This is generally OK for code that will not be modified. Code that you will edit should be stored in a workspace inside of your home directory so that your user is allowed to edit the files.
 
-All the packages in the .sh file were installed with `sudo apt install`, this will install them to the "global" base ROS workspace along side the base installation. This is generally OK for code that will not be modified. Code that you will edit should be stored in a workspace inside of your home directory so that your user is allowed to edit the files.
+3. Every terminal you use needs to be directed which ROS workspaces to reference. This is accomplished with the `source` command. The `.bashrc` file (located as a hidden file in your home directory) is run every time you open a new terminal. Therefore, you can add your source commands to the `.bashrc` file to avoid typing them in every time. The following lines append the commands into your `.bashrc` from the terminal:
 
-Create a `src` folder inside of the `turtlebot_ws` directory:
+    ```bash
+    echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
+    ```
 
-```bash
-mkdir ~/TECHIN516/turtlebot_ws/src
-```
+    ```bash
+    echo "source ~/TECHIN516/turtlebot_ws/install/setup.bash" >> ~/.bashrc
+    ```
 
-Create a new python-based package inside of the src directory:
+    ```bash
+    echo "export TURTLEBOT3_MODEL=burger" >> ~/.bashrc
+    ```
 
-```bash
-ros2 pkg create --build-type ament_python lab1
-```
-
-Build the package using `colcon`:
-
-```bash
-colcon build
-```
-
-Every terminal you use needs to be directed which ROS workspaces to reference. This is accomplished with the `source` command. The `.bashrc` file (located as a hidden file in your home directory) is run every time you open a new terminal. Therefore, you can add your source commands to the `.bashrc` file to avoid typing them in every time. The following lines append the commands into your `.bashrc` from the terminal:
-
-```bash
-echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
-```
-
-```bash
-echo "source ~/TECHIN516/turtlebot_ws/install/setup.bash" >> ~/.bashrc
-```
-
-```bash
-echo "export TURTLEBOT3_MODEL=burger" >> ~/.bashrc
-```
-
-**Note:** you will need to change the turtlebot3_model to "waffle" if you ever use the other model available in the lab.
+    **Note:** you will need to change the turtlebot3_model to "waffle" if you ever use the other model available in the lab.
 
 # 2. Intro to Simulations
 
