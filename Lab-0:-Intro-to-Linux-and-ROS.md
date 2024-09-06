@@ -43,6 +43,26 @@ Now that you have a working Linux environment, we're going to practice using the
     
 11. How many lines in the file `CMakeLists.txt` containing the word `cpp`?
 
+**Deliverable 2.12:** Fill in the following table describing what each symbol / command means:
+
+| command | meaning | 
+| - | - | 
+| ls | | 
+| cd | |
+| cat | | 
+| touch | |
+| source | |
+| export | |
+| rm | |
+| sudo | |
+| chmod | |
+| chown | |
+| \| | |
+| . | |
+| .. | |
+| ~ | |
+
+
 # 3. ROS 2 Tutorials
 
 If you are using the lab laptops, the desktop version of ROS 2 Humble has been installed for you. If you are using your own device, you will need to [follow the instructions to download the recommended desktop installation](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html).
