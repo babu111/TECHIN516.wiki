@@ -54,6 +54,7 @@ Now that you have a working Linux environment, we're going to practice using the
 | source | |
 | export | |
 | rm | |
+| grep | |
 | sudo | |
 | chmod | |
 | chown | |
@@ -61,6 +62,8 @@ Now that you have a working Linux environment, we're going to practice using the
 | . | |
 | .. | |
 | ~ | |
+| > | |
+| >> | |
 
 
 # 3. ROS 2 Tutorials
