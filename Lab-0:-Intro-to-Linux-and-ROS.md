@@ -59,6 +59,7 @@ Now that you have a working Linux environment, we're going to practice using the
 | sudo | |
 | chmod | |
 | chown | |
+| * | |
 | \| | |
 | . | |
 | .. | |
