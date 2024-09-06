@@ -55,6 +55,7 @@ Now that you have a working Linux environment, we're going to practice using the
 | export | |
 | rm | |
 | grep | |
+| echo | |
 | sudo | |
 | chmod | |
 | chown | |
