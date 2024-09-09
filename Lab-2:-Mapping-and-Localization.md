@@ -1,110 +1,46 @@
-# Mapping & Localization
+# 1. Teleoperation
 
-## 1. Navigation components
+Every robot you interact with should have functions for manually controlling it known as "teleoperation". These functions are essential for prototyping autonomous functions, testing features, and intervening when the robot doesn't behave as anticipated. Depending on the form-factor, teleoperation can be mapped to a video game controller, VR controllers, or a simple terminal script like the one we will use for the Turtlebots. 
 
-Before we start we need to install some dependencies (if you are using ROS Kinetic, please change the following commands into kinetic):
+1. Launch a Gazebo simulation to instantiate a Turtlebot to teleoperate: 
 
-```bash
-$ sudo apt-get install ros-noetic-dynamixel-sdk
-$ sudo apt-get install ros-noetic-turtlebot3-msgs
-$ sudo apt-get install ros-noetic-turtlebot3
-```
+	```bash
+	ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py
+	```
 
-We will use the turtlebot3_world and the burger model for the turtlebot3. As a set up step, you can launch both the environment and the robot with the following command in a terminal:
+2. Open a new terminal and start Rviz to inspect visual information from the Gazebo Turtlebot. You will need to add the robot model and change the frame to "odom".
 
-```bash
-$ roslaunch turtlebot3_gazebo turtlebot3_world.launch
-```
+	```bash
+	ros2 run rviz2 rviz2
+	```
 
-It is important to select the turtlebot3 model before you launch the gazebo instance. Every terminal you open, you need to add the following command before running any ROS command related to the turtlebot3. In our present case it will be "burger", but there are other models available, like the "waffle_pi".
+3. Open another terminal and run the following command to start teleoperating the robot:
 
-```bash
-$ export TURTLEBOT3_MODEL=burger
-```
+	```bash
+	ros2 run turtlebot3_teleop teleop_keyboard
+	```
 
-**Deliverable (review):** In the last lab, you may notice that you needed to run this command many times in new shells, but you can avoid that by adding this line to your .bashrc. What command can help you to do this?
+4. You can inspect what is happening inside of ROS by checking different topics. There are many tools for inspecting topics like Rviz, rqt, and terminal commands like `ros2 topic <list / echo / hz / info / etc.>`
 
-**Solution:**
-```bash
-$ Fill in your solution
-```
+	**Deliverable 1.1:** Describe what happens when you execute the following command:
 
-Another tool that you may set up before we start this lab section, is the RViz visualization tool. RVIZ is a ROS graphical interface that allows you to visualize a lot of information, using plugins for many kinds of available topics. With the following command you will launch an RVIZ configuration which includes the turtlebot3 model and some of its most common topics
+	```bash
+	ros2 topic echo /cmd_vel
+	```
 
-```bash
-$ roslaunch turtlebot3_gazebo turtlebot3_gazebo_rviz.launch
-```
+5. Move around the robot and observe how each key changes the velocity.
 
-Note: you may want to make changes to the RVIZ configuration. One strongly recommended, is to use "odom" as the Fixed frame. Currently, the robot has no map to refer to. That will change in the following subsections.
+6. Echoing topics is a great way to understand what is happening at a low level within the system. Rqt is a better tool for understanding the system as a whole. Launch rqt and bring up the node graph. In the node graph, in the top-left drop-down menu choose "Nodes/Topics (all)".
 
-### 1.1 Teleoperating the robot with the keyboard
+	```bash
+	rqt
+	```
 
-1. First, we need to move the robot around and explore the simulated environment. We will use a teleoperation program that controls the robot by keyboard strokes, which will change the velocity values of the robot. In a new terminal launch the following:
-
-   ```bash
-   $ roslaunch turtlebot3_teleop turtlebot3_teleop_key.launch
-   ```
-
-   Now you are ready to explore how different keys make changes to linear and angular velocities.
-
-2. You can try to figure out what is happening by checking different topics. There are multiple options for rostopic command-line tool, for example: list, echo, hz, pub. 
-
-   **Deliverable:** Describe what happens in the terminal when you execute the following command:
-
-   ```bash
-   $ rostopic echo /cmd_vel
-   ```
-
-   **Answer:**
-
-3. Move the robot around and observe how each key changes the velocity.
-
-4. Another useful visualization tool allows you to gather information on the nodes that are active and how they are exchanging information through topics. rqt_graph provides a GUI plugin for visualizing the ROS computation graph. In a new terminal run:
-
-   ```bash
-   $ rosrun rqt_graph rqt_graph
-   ```
-
-   **Deliverable:** 
-   1. Take a screenshot of your resulting graph (By selecting Nodes/Topics (active), with the rostopic echo /cmd_vel on).
-   2. Please describe the graph. 
-
-### 1.2 Creating a map
-
-The very first thing you need in order to perform navigation is a **map**: a representation of the environment where your robot will navigate. A map can be created from sensor readings of the robot. For example, a robot can estimate its own position by reading from odometry. At the same time the robot try to understand the positions of surrounding physical objects with data from sensors (for example, laser sensor or camera). These information allows robots to construct maps of the environment when the robots are moving around. The process is called Simultaneously Localization and Mapping (SLAM).  
-
-1. With the gazebo world launched (turtlebot3_world) and the teleoperation program running (make sure to terminate the RViz terminal), execute the following command to launch the mapping component:
-
-   ```bash
-   $ roslaunch turtlebot3_slam turtlebot3_slam.launch slam_methods:=gmapping
-   ```
-
-   This will use the gmapping method to acquire sensor readings and use SLAM to fuse the information and build the map of the robot's surroundings as you move. You can visualize the results as you move using the newly launched RVIZ window.
-    
-   Note: If your gmapping does not work, it is highly likely the installation is not correct, we need to install:
-
-   ```bash
-   $ sudo apt-get install ros-noetic-slam-gmapping
-   ```
-
-   **Deliverables:**
-   1. Take a screenshot of your resulting rqt_graph (By selecting Nodes/Topics (active)).
-   2. Comparing with the rqt_graph you got in the last deliverable, describe what changes for this rqt_graph.  
-
-2. Teleoperate the robot around the room. When you have finished tracing the surroundings to complete the map, you can save it by running the following command in the terminal after finishing the gmapping launch.
-
-   ```bash
-   $ rosrun map_server map_saver -f ~/map
-   ```
-
-   Note: This command will save the map in the current home directory. You may check this with ls commands. You may want to move the file to another containing folder, if you do some of the suggested commands in the next section will need to be adjusted accordingly. 
-     
-   **Deliverables:**
-   You can inspect the output of your mapping in the .png and the .yaml files.
-   1. If there some holes between the gray and white parts of your map, can you state the reason? And how can you redo the map to have solid, thick, black lines? Note: You may have to run the mapping again and revisit those trouble areas with the teleoperation program.
-   2. Take a screenshot of your final map.
-   3. What is the 'occupied threshold' value?
-   4. What is the 'free threshold' value?
+	**Deliverables**
+	
+	**1.2:** Take a screenshot of the graph and include it in your lab report.
+	
+	**1.3:** Describe the graph.
 
 ### 1.3 Navigating the map. 2D PoseEstimate and 2DNavGoal
 
