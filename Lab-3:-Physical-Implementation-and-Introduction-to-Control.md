@@ -1,3 +1,64 @@
+# 1. Connecting to the Physical Robot
+
+Now that you have worked with the robot in simulation and understand how to teleop it, you are now ready to work with the real physical robot! There are a couple additional steps required for ROS to work across different computers. Follow the steps below to control the Turtlebot's Raspberry Pi from your laptop:
+
+1. Your laptop and the robot need to be on the same network. This should not be a problem here as both should be on either the UW or UW MPSK networks (which can communicate with each other). 
+
+2. SSH into the robot. "SSH" stands for "Secure SHell protocol" and is a great tools for securely connecting to other computers to sign in and execute terminal commands. Connect using the following command:
+
+	```bash
+	ssh <username>@<ip_address>
+	```
+
+	Note: this information should be present on the robot.
+	
+	You will be prompted to sign in using the remote username's password. There are many tools to manage many terminals remotely and save your session when you disconnect including [tmux](https://github.com/tmux/tmux/wiki) and [VS Code's remote explorer extension](https://learn.microsoft.com/en-us/training/modules/develop-on-remote-machine/). Neither will be taught in class, but will make using robots easier moving forward.
+
+3. All terminal sessions should use the same `ROS_DOMAIN_ID` environment variable. This can be easily accomplished by adding the variable in your `.bashrc`.
+
+	```bash
+	export ROS_DOMAIN_ID=30
+	```
+
+	Note: this variable will not carry across terminal sessions if you only paste it into the terminal. Use your [favorite editor](https://www.vim.org/) to edit your `.bashrc` file.
+
+	Normally, this would be enough for ROS on different computers to communicate. In this case, everyone could use a different ID to ensure that your ROS nodes do not conflict with each other. 
+
+	However, due to UW's network firewalls, ROS nodes will still not be able to find each other using this strategy. For this reason, we will set all IDs to 30, and follow the next step to communicate with the robot.
+
+4. You will need to run a "fast DDS discovery server" for ROS nodes to be able to connect across devices. You can learn more about discovery servers in the [official documentation](https://docs.ros.org/en/humble/Tutorials/Advanced/Discovery-Server/Discovery-Server.html). If you don't understand everything there, don't worry, all you need to do is run the following commands:
+
+	You will need to know the IP address of your laptop. Check the IP with:
+
+	```bash
+	ifconfig -a
+	```
+
+	The IP address should be under the "wlp" section. Write this number down for reference later.
+
+	On you laptop, start the discovery server with:
+
+	```bash
+	fastdds discovery --server-id 0
+	```
+
+	Now, all the terminal sessions you want to communicate will need to reference that discovery server. Add the following line to the `~/.bashrc` of your computer and the robot's. 
+
+	Note: the robot will probably already have this line instructing it to connect to someone else's computer. Overwrite this line with your own to avoid conflicts. 
+
+	```bash
+	export ROS_DISCOVERY_SERVER=<ip_of_your_laptop>:11811
+	```
+
+5. ROS nodes should now be able to discover each other across devices. Test this by echoing a topic before proceeding with more complex commands. 
+
+6. In order for the Turtlebot to receive and interpret commands, you must start the bringup launch file on the Turtlebot:
+
+	```bash
+	ros2 launch turtlebot3_bringup robot.launch.py
+	```
+
+
 # Physical Implementations and Introduction to Control
 
 ## 1. Sensor inaccuracies in the physical robot
