@@ -58,91 +58,56 @@ Now that you have worked with the robot in simulation and understand how to tele
 	ros2 launch turtlebot3_bringup robot.launch.py
 	```
 
+# 2. Plotting Real-World Odometry
 
-# Physical Implementations and Introduction to Control
+Now you can reuse the plotting function you wrote in lab 1 to track odometry readings of the real robot. All the code below should be run on your laptop, the Turtlebot's bringup script will subscribe to the relevant topics and drive the robot accordingly
 
-## 1. Sensor inaccuracies in the physical robot
+1. Run the odometry plotting script you wrote for lab 1.
 
-### 1.1 Connecting to the physical robot
+2. Run the Turtlebot's example patrol client and server. Send the robot to drive in a 1m circle.
 
-Connecting to the physical robot according to the instructions in the slides. 
+	Note: make sure there is enough room around the robot so that it doesn't hit anything as it drives.
 
-### 1.2 Errors in odometry in real world operation
+	**Deliverables**
 
-In this section, we will use the patrol example that we have explored in the Lab1 again so as to compare the odometry performance between simulation and real world implementation. We will use the nodes and code created in Lab1 to visualize data from the /odom topic.    
+	**2.1:** Attach a screenshot of the resulting odometry plot.
 
-**Deliverables:**
+	**2.2:** Make notes about the robot's behavior, does it return to the same position? 
 
-1. Run the patrol example with the following parameters: square length 0.8m and 1 iteration. In an additional terminal run the plot_odom.py file.
+	**2.3:** What can be done to improve the accuracy of the sensor data to get a better estimation of the robot's position and orientation?
 
-   ```bash
-   $ roslaunch turtlebot3_example turtlebot3_client.launch
-   
-   $ rosrun turtlebot3_example turtlebot3_server
-   ```
+# 3. Real-World Mapping
 
-   a. Make notes about robot behaviors: do the wheels turn at the same rate when moving forward? Were the 90 degree turns accurate? Does the robot return to the starting position?
-   b. Plot the x-y position of the robot against the "ground truth" and take a screenshot.
-   c. Compare the graph to the one obtained in Lab1. Mention differences. Are odom errors larger or smaller? Mention what can be influencing the results.
-    
-2. What can be done to improve the accuracy of sensor data or to get better estimation of robots' positions and orientations?
+In this section, we will go through the mapping procedure followed in lab 2, and store the /scan topic data into a rosbag. We will compare the mapping results in the real world against the ones obtained in the simulation.
 
-### 1.3 Errors in laser readings in real world operation
+1. Make sure the physical turtlebot is operational and placed correctly, in the environment you want to map. Move the robot to the right bottom corner of the maze.
 
-In this section, we will go through the mapping procedure followed in Lab2, and store the /scan topic data into a rosbag. We will compare the gmapping results in the real world against the ones obtained in the simulation.
+2. Additionally, before you start teleoperating the robot, record a rosbag file with the following topics: 
 
-1. Make sure the physical turtlebot is operational and placed correctly, in the environment you want to map. Move the robot to the right bottom corner of the map. 
+	```bash
+	rosbag record /odom /scan /cmd_vel /tf -O physicaltb3_map.bag
+	```
 
-![image](https://github.com/user-attachments/assets/f9476d9e-fd6b-4165-962d-1c12ce61f094)
+3. When you have finished tracing the surroundings to complete the map, you can stop the bag file recording and save the resulting map.
 
-   [Image: Start Position Indication]
-    
-   As a reminder the command line to launch the mapping is as follows:
-   ```bash
-   $ roslaunch turtlebot3_slam turtlebot3_slam.launch slam_methods:=gmapping
-   ```
-   Note: you will need to run the teleoperation program to go through the map.
-   ```bash
-   $ roslaunch turtlebot3_teleop turtlebot3_teleop_key.launch
-   ```
+	**Deliverable 3.1:** Inspect the resulting files of the maps: the one obtained in the simulation and the one from the physical implementation. Attach screenshots of both pgm files. Mention differences between the results obtained in the simulation and the real world in terms of: thickness of the edges, additional shapes outside of the intended map area, differences in parameter values found in the .yaml file.
 
-2. Additionally, before you start teleoperating the robot, record a rosbag file with the following topics.
-   ```bash
-   $ rosbag record /odom /scan /cmd_vel /tf -O physicaltb3_map.bag
-   ```
-    
-3. When you have finished tracing the surroundings to complete the map, you can stop the bag file recording and save the resulting map by running the following command in the terminal before finishing the gmapping launch.
-   ```bash
-   $ rosrun map_server map_saver -f ~/gix_map
-   ```
+4. Use that map you just created and launch the navigation example in Lab2. Return the robot to the start position on the physical map. You may want to use that spot to give a 2DPoseEstimate as your starting position. Set a Nav2 Goal on the map that is close to this area.
 
-**Deliverables:**
+	**Deliverables** 
+	
+	**3.2:** What happens when a 2D navigation goal is provided? How long (time) does it take for your robot to plan and reach the goal?
 
-1. Inspect the resulting files of the maps: the one obtained in the simulation and the one from the physical implementation. Attach screenshots of both pgm files. Mention differences between the results obtained in the simulation and the real world in terms of: thickness of the edges, additional shapes outside of the intended map area, differences in parameter values found in the .yaml file.
-    
-2. Use that map you just created and launch the navigation example in Lab2. Return the robot to the start position on the physical map. You may want to use that spot to give a 2DPoseEstimate as your starting position.
-   ```bash
-   $ roslaunch turtlebot3_navigation turtlebot3_navigation.launch map_file:=$HOME/gix_map.yaml
-   ```
-   a. Set a 2DNavGoal on the map that is close to this area.
+	**3.3:** How close did the robot get to the goal (distance from the goal)?
 
-    ![image](https://github.com/user-attachments/assets/1cb7c209-fbc9-4e23-9ac2-80ff3297e89d)
+	**3.4:** Discuss your observations. These should include quantitative and qualitative components. You may rely on comparisons based on the concentric rings shown around the goal, or you may reference your comparisons to the robot's interpretation of the world.
 
-    [Image: 2DNavGoal Position Indication]
-        
-    What happens when a 2D navigation goal is provided? How long (time) does it take for your robot to plan and reach the goal?
+	**3.5:** Upload your rosbag to your Google Drive and include a link to download it in your lab report.
 
-   b. How close did the robot get to the goal (distance from the goal)?
-   c. Discuss your observations. These should include quantitative and qualitative components. You may rely on comparisons based on the concentric rings shown around the goal, or you may reference your comparisons to the robot's interpretation of the world.
 
-3. Submit your recorded rosbag with your lab assignment.
 
-**The above section of the lab needs to be finished by the end of lab session on Jan 26th.**
 
-## 2. Introduction to control strategies in robot navigation
 
-In this section, we will explore different paradigms to control the movements of a robotic platform. In this case, we will focus on the changes in position and orientation of a wheeled robot. For convenience, we will return to the simulation setting.
-This means that we will set our environment variables to its previous values of localhost in the .bashrc file. 
 
 ### 2.1 Executing robot motions in open-loop control
 
