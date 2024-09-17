@@ -104,11 +104,6 @@ In this section, we will go through the mapping procedure followed in lab 2, and
 
 	**3.5:** Upload your rosbag to your Google Drive and include a link to download it in your lab report.
 
-
-
-
-
-
 # 4. Intro to Control Strategies
 
 In this section, we will explore different paradigms to control the movements of a robotic platform. In this case, we will focus on the changes in position and orientation of a wheeled robot. For convenience, we will return to the simulation setting.
@@ -154,3 +149,22 @@ Open-loop refers to the robot's operation created by the input signal does not d
 3. Modify the given open loop file to achieve this patrol motion.
 
 	**Deliverable 4.1.7:** How close to the start location did your robot finish? Use values from both: odometry and gazebo pose.
+
+## 4.2 Closed-Loop Control
+
+In closed-loop operation, the robot's input signal depends on a reference value that we want the output to be, and the comparison against the robot's current output through sensor feedback. We will create commands for the robot to move forward 1.5 meters by using the readings of some of its sensors, namely odometry and laser.
+
+1. Create a node that subscribes to the `/odom` topic and publishes to the `/cmd_vel` topic. It will read the initial `/odom` value and only stop publishing commands to the velocity topic when the current value increases by 1.5m. Use the file `close_loop_odom.py` as a starting point.
+
+	Note: this code will need to operate within the ROS system to subscribe and publish to topics. Create a new package to host this code.
+
+2. Create a node that subscribes to the `/scan` topic and publishes to the `/cmd_vel` topic. It will read the initial `/scan` value corresponding to the front of the robot and only stop publishing commands to the velocity topic when the current scan value decreases by 1.5m. Use the file `close_loop_laser.py` as a starting point.
+
+3. Run your closed-loop nodes to move the robot 1.5 meters forward and compare the performance of using /odom vs. /scan. Also check the robot's position in Gazebo through the plotting utility and compare to answer following questions:
+
+	**Deliverables:**
+
+	**4.2.1:** How do each closed-loop control compare to the open-loop performance?
+
+	**4.2.2:** Record a video of the robot's performance for each closed-loop control node. Attach your video links.
+
