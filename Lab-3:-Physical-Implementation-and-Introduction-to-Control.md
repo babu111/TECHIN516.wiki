@@ -109,94 +109,48 @@ In this section, we will go through the mapping procedure followed in lab 2, and
 
 
 
-### 2.1 Executing robot motions in open-loop control
+# 4. Intro to Control Strategies
+
+In this section, we will explore different paradigms to control the movements of a robotic platform. In this case, we will focus on the changes in position and orientation of a wheeled robot. For convenience, we will return to the simulation setting.
+
+## 4.1 Open-Loop Control
 
 Open-loop refers to the robot's operation created by the input signal does not depend on the system's output. Specifically, we will create commands for the robot to move forward 1.5 meters.
 
-1. Launch a simulated turtlebot3 in the stage_1 world.
-   ```bash
-   $ roslaunch turtlebot3_gazebo turtlebot3_stage_1.launch
-   ```
+1. Launch a simulated turtlebot3 in Gazebo:
 
-2. By knowing the distance to be traveled, we can determine the constant speed and the amount of time that constant speed needs to be held to cover said distance. Use the command-tool rostopic to publish velocity commands to the robot:
-   ```bash
-   $ rostopic pub -1 /cmd_vel geometry_msgs/Twist '{linear: {x: <value>, y: 0.0, z: 0.0}, angular: {x: 0.0,y: 0.0,z: 0.0}}'
-   ```
-   After a certain amount of time (pos = vel * time), you will publish a twist message to effectively stop the robot from moving:
-   ```bash
-   $ rostopic pub -1 /cmd_vel geometry_msgs/Twist '{linear: {x: 0, y: 0.0, z: 0.0}, angular: {x: 0.0,y: 0.0,z: 0.0}}'
-   ```
-    
-   For your convenience, we have prepared a simple python script that submits the commands to the terminal by using the os library. You will need to complete your selected values for time and speed.
+	```bash
+	ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py
+	```
 
-**Deliverables:**
+2. By knowing the distance to be traveled, we can determine the constant speed and the amount of time that constant speed needs to be held to cover said distance. Use the command-tool `ros2 topic` to publish velocity commands to the robot:
 
-1. Report the chosen strategy (published values) to complete the task of moving 1.5m forward in open-loop.
-    
-2. Inspect the turtlebot3's position in Gazebo. (World -> Models -> turtlebot3_burger -> pose -> x). Did the robot move 1.5m accurately?
-    
-3. Compare your desired traveled value of 1.5m with the actual position of the robot in gazebo, and the reported value in the /odom topic (use rostopic echo /odom). Discuss differences.
-  
-4. Mention the challenges of operating the robot in open-loop, particularly when the motions increase in complexity.
+	```bash
+	ros2 topic pub /cmd_vel geometry_msgs/msg/Twist "{linear: {x: <value>, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.0}}"
+	```
 
-5. How would the sequence of commands look if you wanted to complete a patrol pattern (e.g. a triangle) in open-loop? Report the solution in pseudocode, commands should include GoForward(distance),WaitTime(time), Rotate(angle in degrees).
+	After a certain amount of time (pos = vel * time), you will publish a twist message to effectively stop the robot from moving:
 
-6. Modify the given open loop file to achieve this patrol motion.
+	```bash
+	ros2 topic pub /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.0}}"
+	```
+	
+	For your convenience, we have prepared a simple python script that submits the commands to the terminal by using the `os` library. You will need to complete your selected values for time and speed.
 
-7. How close to the start location did your robot finish? Use values from both: odometry and gazebo pose.
+	Note: you do not need to run this code in the context of a ROS package because it is publishing commands similar to how you would type them into the terminal yourself. 
 
-### 2.2 Executing robot motions in closed-loop control
+	**Deliverables**
 
-In closed-loop operation, the robot's input signal depends on a reference value that we want the output to be, and the comparison against the robot's current output through sensor feedback. We will create commands for the robot to move forward 1.5 meters by using the readings of some of its sensors, namely odometry and laser.
+	**4.1.1:** Report the chosen strategy (published values) to complete the task of moving 1.5m forward in open-loop.
 
-1. Create a node that subscribes to the /odom topic and publishes to the /cmd_vel topic. It will read the initial /odom value and only stop publishing commands to the velocity topic when the current value increases by 1.5m. Use the file close_loop_odom.py as a starting point.
-    
-2. Create a node that subscribes to the /scan topic and publishes to the /cmd_vel topic. It will read the initial /scan value corresponding to the front of the robot and only stop publishing commands to the velocity topic when the current scan value decreases by 1.5m. Use the file close_loop_laser.py as a starting point.
+	**4.1.2:** Inspect the Turtlebot3's position in Gazebo. (World -> Models -> turtlebot3_burger -> pose -> x). Did the robot move 1.5m accurately?
 
-**Deliverables:**
-Run your closed-loop nodes to move the robot 1.5 meters forward and compare the performance of using /odom vs. /scan. Also check the robot's position in Gazebo through the plotting utility and compare to answer following questions:
+	**4.1.3:** Compare your desired traveled value of 1.5m with the actual position of the robot in gazebo, and the reported value in the `/odom` topic (use `ros2 topic echo /odom`). Discuss differences.
 
-1. How do each closed-loop control compare to the open-loop performance?
-2. Record a video of the robot's performance for each closed-loop control node. Attach your video links.
+	**4.1.4:** Discuss the challenges of operating the robot in open-loop, particularly when the motions increase in complexity.
 
-## 3. Extra credit: Simulated Wall-following behavior
+	**4.1.5:** How would the sequence of commands look if you wanted to complete a patrol pattern (e.g. a triangle) in open-loop? Report the solution in pseudocode, commands should include `GoForward(distance)`, `WaitTime(time)`, `Rotate(angle in degrees)`.
 
-Now that we have completed motion using open and closed-loop control, we will go further into closed-loop by adding a controller step. Instead of using the error between the difference of an output measurement of our system and a specified reference value, the controller will use this error as input and output values to be used directly by the system. In our particular case of the simulated turtlebot3, we will use the readings from the laser sensor and a reference value of 0.5m to keep the robot driving parallel to a wall in the environment. 
-We will provide code that you will need to complete, where a controller will use the error in the distance to the wall to output values from a PID controller that will modify the /cmd_vel values
+3. Modify the given open loop file to achieve this patrol motion.
 
-1. Download the wall_follower and PID python files from the course materials and add them to your workspace (e.g. turtlebot3/turtlebot3_example/nodes folder). You will need to use the chmod +x <filename> command to make both files executables.
-   ```bash
-   $ rosrun turtlebot3_example wall_follower.py
-   ```
-    
-2. Complete the code by selecting the correct topics to subscribe and publish, making sure that the readings from the lidar sensor are used correctly (you are interested in keeping a wall to the right side of the robot at a 0.5 distance at all times, this maps to a specific position in the ranges array).
-    
-3. Launch a simulated turtlebot3 burger in the empty world in Gazebo. Change the initial position of the turtlebot3.
-   ```bash
-   $ roslaunch turtlebot3_gazebo turtlebot3_empty_world.launch x_pos:=-19.0 y_pos:=0.0
-   ```
-    
-4. Go to the Insert model tab in Gazebo's left panel and add a "Grey Wall". Go into the Model Editor to modify the geometry of the link in both visual and collisions tab (X = 20.0). Set the pose of the new long grey wall to x=-0.8, y=0.0
-    
-5. Run (rosrun) the wall_follower node. We will change the values in the main function of the file to modify the PID controller parameters and observe performance. Every time you terminate the launch you need to publish a /cmd_vel message with zeros to stop the turtlebot3. You also need to reset the world poses in Gazebo (Ctrl+Shift+R). This step may have to be done several times before you see the robot in its original pose.
-
-**Deliverables**
-
-1. Run the plotting node (plot_odom.py) to visualize the change of the error value over time with the different PID parameters values and save the plots for each case. You can also use the Gazebo plotting Utility and export the resulting plot.
-    
-2. Describe what is happening in each of the 6 plots you create. For example: time for error to go to zero, is it oscillating, is there stationary error?
-    
-![image](https://github.com/user-attachments/assets/87fa7ef1-9843-4783-80d3-e911363d904d)
-
-   [Image: Parameters for PID]
-    
-   For the custom values of the PID, you should aim to have a response that goes fast to the desired reference, has little or no oscillation in the response and its response is centered on the desired response (no stationary error)
-    
-3. Compare the performance of the six controllers mentioned in the previous table in terms of:
-   a. Time it takes to reach the desired goal (error=0).
-   b. Peak oscillation value.
-   c. Stationary error (value at which the robot settles and moves forward).
-    
-4. Describe some of the challenges you faced with this wall following task and the steps you took to overcome them.
-    
-5. Mention at least 2 applications where PID controllers would be useful to a robotic implementation (e.g. navigation)
+	**Deliverable 4.1.7:** How close to the start location did your robot finish? Use values from both: odometry and gazebo pose.
