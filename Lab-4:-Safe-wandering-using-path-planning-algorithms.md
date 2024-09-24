@@ -51,7 +51,9 @@ Now that you understand how robots map their environments, we'll take a look at 
 
 # 2. Path Planning With the Physical Robot
 
-1. This portion of the lab assignment will entail repeating the same process for testing the two global planners, now using the GIX map. You have already completed a map for this environment. If you do not have the .pgm and .yaml files associated with the GIX map you will have to run the gmapping demo and teleoperate the robot around the map before getting started. Instead of providing a sequence of 4 points as navigation goals, the physical implementation will include only 2 points, one in each enclosed area of the maze.
+This portion of the lab assignment will entail repeating the same process for testing the two global planners, now using the GIX map. You have already completed a map for this environment. If you do not have the .pgm and .yaml files associated with the GIX map you will have to run the mapping demo and teleoperate the robot around the map before getting started.
+
+1. Instead of providing a sequence of 4 points as navigation goals, the physical implementation will include only 2 points, one in each enclosed area of the maze.
 
 	**Deliverables**
 
