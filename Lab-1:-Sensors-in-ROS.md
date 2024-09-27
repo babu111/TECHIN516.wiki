@@ -65,7 +65,7 @@ Working in simulations is a very common way to prototype robotic applications. S
     
 	Note: At this point, you will find errors related to failure to map from odom to base_link, wheel_right, wheel_left. If you take a closer look at the launch file for the gazebo world, and inspect what nodes are brought up by it, you will realize that the robot that has been spawned is only the footprint of one. To interact with variables like velocity of sensor information, we need to bring up all the necessary topics and nodes through the robot_state_publisher.
     
-4. In another terminal, type the following command to open the rqt which is another GUI for inspecting various aspects of ROS. There are many plugins available (and you are more than welcome to make new ones yourself). Select "Plugins" from the top menu bar options, then select "Visualization" and "TF Tree". If you don't see this option you may need to [download additional plugins yourself](https://docs.ros.org/en/humble/Concepts/Intermediate/About-RQt.html). You will notice there is only a transformation between the /odom reference frame and the /base_footprint. The latter represents the point on the floor where the robot is supposed to occupy.
+4. In another terminal, type the following command to open the rqt which is another GUI for inspecting various aspects of ROS. There are many plugins available (and you are more than welcome to make new ones yourself). Select "Plugins" from the top menu bar options, then select "Visualization" and "TF Tree". You will notice there is only a transformation between the /odom reference frame and the /base_footprint. The latter represents the point on the floor where the robot is supposed to occupy.
     
     ```bash
 	rqt
