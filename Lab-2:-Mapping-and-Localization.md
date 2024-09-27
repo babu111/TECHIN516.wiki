@@ -52,7 +52,7 @@ A key function of mobile robots is navigating environments to perform the tasks 
 	ros2 launch turtlebot3_cartographer cartographer.launch.py
 	```
 
-	**Deliverables 
+	**Deliverables** 
 	
 	**2.1:** Take a screenshot of the updated rqt graph (you may need to refresh the graph).
 	
