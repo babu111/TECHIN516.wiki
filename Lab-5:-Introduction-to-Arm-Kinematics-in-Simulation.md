@@ -1,100 +1,84 @@
-# Introduction to Robotic Arm Kinematics
+# 1. Intro to Kinova Gen 3 Lite
 
-## Learning Objectives
+For the second half of this class we will use Kinova robotic arms. The lab has 3 gen3 lite 6-degrees-of-freedom (dof) arms, and 1 gen3 research 7-dof arm with a stereo camera. All of the packages you will need are listed in the `kinova_ws` directory of this repo. It is generally best practice to maintain different workspaces for different platforms to isolate issues and reduce dependency conflicts. Independent workspaces can still communicate by sharing the same `ROS_DOMAIN_ID` and by routing node discovery through the same fastdds discovery server. 
 
-1. Learn the difference between arm motions in task-space and configuration-space.
-    
-2. Familiarize yourself with MoveIt! as a ROS component.
-    
-3. Implement high-level nodes through MoveIt! combined with RViz and Gazebo to move a Kinova Gen3lite arm and a Fetch robotics arm using forward and inverse kinematics.
+1. Install the new packages by navigating to the `kinova_ws` directory and running:
 
-## 1. Introducing Kinova Gen3lite
+	```bash
+	./install_kinova_dependencies.sh
+	```
 
-### 1.1 ROS Kortex Package Installation
+2. To source this new workspace in new terminals, change the `source` command in your `.bashrc` from the old `turtlebot_ws` to this `kinova_ws`, then re-source your `.bashrc`.
 
-ROS Kortex is the official ROS package to interact with Kortex and its related products. These are the instructions to run in a terminal to clone the ros_kortex repository and install the necessary ROS dependencies.
+3. Launch a simulation environment with the Kinova gen3 lite robot using:
 
-**Note**: The default branch for git clone is developed for ROS Noetic. If you are using other ROS distributions, please git clone to corresponding branch.
+	```bash
+	ros2 launch kortex_bringup kortex_sim_control.launch.py \
+	robot_type:=gen3_lite \
+	robot_name:=gen3_lite \
+	dof:=6 \
+	gripper:=gen3_lite_2f \
+	launch_rviz:=false
+	```
+
+	Note: This version of Gazebo should look a little different. Gazebo has gone through a handful of updates between ROS and ROS 2. This version is called "Ignition Gazebo", the old version is now known as "Classic Gazebo". They both have many of the same features. 
+
+# 2. MoveIt
+
+Many robot manufacturers have programmed proprietary functions for controlling their robots. Many of them have also integrated with open source controllers like MoveIt which is the most popular package for motion planning, collision checking, inverse kinematics, path execution, and manipulation. We will use MoveIt to control the Kinova arms because it integrates better with the ROS ecosystem and generalizes to other platforms you might use one day. All MoveIt packages and dependencies should have been installed with the script you ran above. If you ever build your own robot you can use this package to avoid reinventing the wheel. Check out their official documentation to learn more:
+
+https://moveit.ai/
+
+https://moveit.picknik.ai/humble/index.html#
+
+1. Launch MoveIt for the gen3 lite using:
+
+	```bash
+	ros2 launch kinova_gen3_lite_moveit_config sim.launch.py 
+	```
+
+# 3. Task Space Movement
+
+There are two ways of controlling a robot arm: "inverse kinematics" and "forward kinematics". Inverse kinematics allows you the programmer to dictate where the arm's "end-effector" (whatever tool it holds) should be, using a point and a direction. Given a goal, the robot uses a motion planning solver to figure out how to reach that position (similar to how the turtlebot uses a solver to navigate the map). These positions must be within the "task space" of the robot - the physical area within its reach. The MoveIt library allows for generalized motion planning given constraints of the robot, the end-effector, and the environment. 
+
+Using the launch files above, you should see a set of markers around the robot's gripper end-effector in Rviz. Use these markers to change the position and orientation of the arm to a new position. The orange version of the arm represents the new proposed position. Use the "Plan" and "Execute" buttons in the motion planning panel to move the simulated robot in Gazebo. 
+
+Some useful tools to track the robot's motions are:
+
+Check the values of the joints:
 
 ```bash
-$ sudo apt install python3 python3-pip
-$ sudo python3 -m pip install conan
-$ conan config set general.revisions_enabled=1
-$ conan profile new default --detect > /dev/null
-$ conan profile update settings.compiler.libcxx=libstdc++11 default
-$ cd catkin_ws/src
-$ git clone https://github.com/Kinovarobotics/ros_kortex.git
-$ cd ../
-$ rosdep install --from-paths src --ignore-src -y
+ros2 topic echo /joint_states
 ```
 
-Then, to build and source the workspace:
+Output the pose of the robot's end-effector with respect to the world frame
 
 ```bash
-$ catkin_make
-$ source devel/setup.bash
+ros2 run tf2_ros tf2_echo world end_effector_link
 ```
 
-### 1.2 Spawning a Kinova Gen3lite robot in Gazebo
-
-We will use the ros_kortex repository to work with the Kinova arm. In this metapackage, we will use the kortex_gazebo portion for simulation. Execute the following launch file that will bring up a gen3lite in Gazebo and open an RViZ window
+Output the pose of the robot's end-effector with respect to the base frame
 
 ```bash
-$ roslaunch kortex_gazebo spawn_kortex_robot.launch arm:=gen3_lite z0:=0.8
+ros2 run tf2_ros tf2_echo base_link end_effector_link
 ```
 
-![image](https://github.com/user-attachments/assets/a4acd7df-b8b4-432a-93b3-93e63a214602)
+**Deliverables**
 
+**3.1:** Add a TF component in RViz and enable only the base_link and the end_effector_link. Disable the Motion Planning component to temporarily remove the interactive markers. Add a screenshot of the RViZ view.
 
-[Image: Spawning in Gazebo]
+**3.2:** Use rqt to determine the kinematic chain between the two reference frames (base_link and end_effector_link).
 
-Note: Once the RViZ and Gazebo windows have been opened, and the terminal shows two green messages ( "You can start planning now!" and "The Kortex driver has been initialized correctly!" ) you can add a Robot model and add a MotionPlanning component in Rviz.
+**3.3:** Turn on the Motion Planning component again. Move the robot to a new position. Include a screenshot of the robot in the new position in Gazebo. 
 
-![image](https://github.com/user-attachments/assets/8b5a271a-92ef-4a44-bc35-057be1446402)
+# 4. Configuration Space Movement
 
-[Image: Kinova arm in Rviz]
-
-### 1.3 Using the Interactive Markers to change the robot's pose based on the task-space
-
-You can use the different arrows and rings on the interactive marker, to change positions and orientations of the robot's end-effector. As you use them, you will see an orange version of the robot arm with the proposed new position. Once you have reached a desired position, use the buttons "Plan" and "Execute"(in the MotionPlanning Panel) to make the robot in Gazebo move to the new proposed position. Some useful tools for you to track the robot's motions are:
-
-1. Check the values of the joints:
-   ```bash
-   $ rostopic echo -n 1 /my_gen3_lite/joint_states
-   ```
-
-2. Outputs the pose of the robot's end-effector with respect to the world (in this case Gazebo's origin):
-   ```bash
-   $ rosrun tf tf_echo /world /end_effector_link
-   ```
-
-3. You may also consider using the base link as the reference:
-   ```bash
-   $ rosrun tf tf_echo /base_link <END-EFFECTOR LINK>
-   ```
-
-If you want to change the state of the gripper, you need to change the Planning Group (in the MotionPlanning Panel) from arm to gripper, and you can select a new position.
-
-**Deliverables:**
-
-1. Add a TF component in RViz and enable only the base_link and the end_effector_link. Disable the Motion Planning component to temporarily remove the interactive markers. Add a screenshot of the RViZ view.
-    
-2. Use rqt_tf_tree to determine the kinematic chain between the two reference frames (base_link and end_effector_link).
-    
-3. Turn on the Motion Planning component again. The "Goal State" in the MotionPlanning panel allows you to set goals to some predefined positions. Inspect it and report what are the reported robot's joints values and pose (wrt the world) when you send the gen3lite to the following preset positions:
-   a. Home
-   b. Retract
-   c. Select a robot pose that you would choose if you had to pick something from the table. Add a screenshot of the resulting pose of the arm in **Gazebo**.
-
-### 1.4 Using the Joints tab in MotionPlanning to change the robot's pose on the configuration-space
+Forward kinematics requires that you set the position of each individual joint in order to reach a desired configuration. This can be desirable in order to make isolated movements and to maintain control over the arm as inverse kinematic solvers can sometimes be unpredictable. Forward kinematic motions can be plotted within a "configuration space" where the position of each joint represents a value on an independent axis. Since the gen3_lite is a 6-dof robot, this is hard for us to visualize. 
 
 In the MotionPlanning panel, find the "Joints" tab. You will be able to change the values of the different joint angles. Explore the configuration space, determine which joints move in which direction when a positive or a negative angle is given to each joint.
 
-**Deliverables:**
+**Deliverables**
 
-1. Configure the joint angles and move to your desired position. Add a screenshot of the rviz window(including joint values and the robot visualization), use the same tools described in the previous subsection to explore the values for the pose and the joint angles.
-    
-2. Explain the differences you observed when controlling the robot's position using either the interactive markers or the joint angles.
-    
-3. Can you change all joint angles from the RViZ window? If not, explain what degree of freedom is not available and how that impacts the poses you can reach with the robot.
+**4.1:** Configure the joint angles and move to your desired position. Add a screenshot of the rviz window (including joint values and the robot visualization), use the same tools described in the previous subsection to explore the values for the pose and the joint angles.
 
+**4.2:** Explain the differences you observed when controlling the robot's position using either the interactive markers or the joint angles.
