@@ -50,7 +50,7 @@ We will now repeat similar exercises to the previous lab, but you will get a sen
 
 # 4. Pick Up the Cube
 
-You can choose either method you have learned to finish the deliverables in this section.
+You can choose either method you have learned to finish the deliverables in this section. It is good practice to perform robot tasks manually at first in order to understand the steps and considerations involved before automation. 
 
 1. Control the robot arm to pick up a 3D printed cube from the grid. Open and close the gripper using the joints tab in Rviz or the following commands:
 
