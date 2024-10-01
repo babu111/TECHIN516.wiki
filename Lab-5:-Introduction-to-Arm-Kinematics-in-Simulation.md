@@ -21,7 +21,7 @@ For the second half of this class we will use Kinova robotic arms. The lab has 3
 	launch_rviz:=false
 	```
 
-	Note: This version of Gazebo should look a little different. Gazebo has gone through a handful of updates between ROS and ROS 2. This version is called "Ignition Gazebo", the old version is now known as "Classic Gazebo". They both have many of the same features. 
+	Note: This version of Gazebo should look a little different. Gazebo has gone through a handful of updates between ROS and ROS 2 from "Classic Gazebo", "Ignition Gazebo", "Gazebo Sim", and back to just "Gazebo". They all have many of the same features. 
 
 # 2. MoveIt
 
