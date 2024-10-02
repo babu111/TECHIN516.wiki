@@ -56,9 +56,9 @@ You can choose either method you have learned to finish the deliverables in this
 
 	**Deliverables:** 
 
-	1. Take a video of the robot arm picking up the cube
+	**4.1:** Take a video of the robot arm picking up the cube
     
-	2. Select (and report) a percentage for the relative position of the gripper. Additionally, report the end_effector's pose.
+	**4.2:** Select (and report) a percentage for the relative position of the gripper. Additionally, report the end_effector's pose.
 
 # 5. Planning Scene Objects in MoveIt
 
