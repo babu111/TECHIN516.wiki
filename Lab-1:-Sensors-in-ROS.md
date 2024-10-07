@@ -2,7 +2,7 @@
 
 As you learned about in the ROS tutorials last week, ROS packages are organized into different "workspaces". At the lowest level, there is the base ROS installation located in your `/opt/ros/humble/` directory. Workspaces extend this code base to include custom packages in a controlled manner. It is generally best practice to isolate the packages needed by different platforms to avoid conflicting versions of libraries or experiment with changes. ROS 2 has advanced tools for sourcing many different workspaces as "overlays", but we're going to start simple with a single workspace dedicated to our turtlebots.
 
-1. Open the class repo to the `turetlebot_ws` subdirectory. Open the file `install_turtlebot_dependencies.sh` and review the packages that will be downloaded for use by the turtlebots.
+1. Open the class repo to the `turtlebot_ws` subdirectory. Open the file `install_turtlebot_dependencies.sh` and review the packages that will be downloaded for use by the turtlebots.
 
 2. Run the script to install the packages with:
 
@@ -137,7 +137,7 @@ In the same gazebo world, run the following examples and record your answers to 
 	```
 
 	```bash
-	ros2 run turtlebot3_example turetlebot3_patrol_client
+	ros2 run turtlebot3_example turtlebot3_patrol_client
 	```
 
 2. Try a handful of different movements to understand how this example works. 
