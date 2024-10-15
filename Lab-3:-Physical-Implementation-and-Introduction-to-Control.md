@@ -6,9 +6,9 @@ Now that you have worked with the robot in simulation and understand how to tele
 
 2. SSH into the robot. "SSH" stands for "Secure SHell protocol" and is a great tools for securely connecting to other computers to sign in and execute terminal commands. Connect using the following command:
 
-	```bash
-	ssh <username>@<ip_address>
-	```
+        ```bash
+        ssh <username>@<ip_address>
+        ```
 
 	Note: this information should be present on the robot.
 	
