@@ -16,9 +16,9 @@ Now that you have worked with the robot in simulation and understand how to tele
 
 3. All terminal sessions should use the same `ROS_DOMAIN_ID` environment variable. This can be easily accomplished by adding the variable in your `.bashrc`.
 
-	```bash
-	export ROS_DOMAIN_ID=30
-	```
+        ```bash
+        export ROS_DOMAIN_ID=30
+        ```
 
 	Note: this variable will not carry across terminal sessions if you only paste it into the terminal. Use your [favorite editor](https://www.vim.org/) to edit your `.bashrc` file.
 
