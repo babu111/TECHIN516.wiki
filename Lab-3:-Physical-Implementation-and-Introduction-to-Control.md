@@ -38,9 +38,9 @@ Now that you have worked with the robot in simulation and understand how to tele
 
 	On you laptop, start the discovery server with:
 
-	```bash
-	fastdds discovery --server-id 0
-	```
+        ```bash
+        fastdds discovery --server-id 0
+        ```
 
 	Now, all the terminal sessions you want to communicate will need to reference that discovery server. Add the following line to the `~/.bashrc` of your computer and the robot's: 
 
