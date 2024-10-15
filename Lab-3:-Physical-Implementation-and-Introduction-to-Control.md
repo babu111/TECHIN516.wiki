@@ -42,13 +42,13 @@ Now that you have worked with the robot in simulation and understand how to tele
 	fastdds discovery --server-id 0
 	```
 
-	Now, all the terminal sessions you want to communicate will need to reference that discovery server. Add the following line to the `~/.bashrc` of your computer and the robot's. 
+	Now, all the terminal sessions you want to communicate will need to reference that discovery server. Add the following line to the `~/.bashrc` of your computer and the robot's: 
 
-	Note: the robot will probably already have this line instructing it to connect to someone else's computer. Overwrite this line with your own to avoid conflicts. 
-
-	```bash
+        ```bash
 	export ROS_DISCOVERY_SERVER=<ip_of_your_laptop>:11811
 	```
+
+	Note: the robot will probably already have this line instructing it to connect to someone else's computer. Overwrite this line with your own to avoid conflicts. 
 
 5. ROS nodes should now be able to discover each other across devices. Test this by echoing a topic before proceeding with more complex commands. 
 
