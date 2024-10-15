@@ -30,9 +30,9 @@ Now that you have worked with the robot in simulation and understand how to tele
 
 	You will need to know the IP address of your laptop. Check the IP with:
 
-	```bash
-	ifconfig -a
-	```
+        ```bash
+        ifconfig -a
+        ```
 
 	The IP address should be under the "wlp" section. Write this number down for reference later.
 
@@ -45,8 +45,8 @@ Now that you have worked with the robot in simulation and understand how to tele
 	Now, all the terminal sessions you want to communicate will need to reference that discovery server. Add the following line to the `~/.bashrc` of your computer and the robot's: 
 
         ```bash
-	export ROS_DISCOVERY_SERVER=<ip_of_your_laptop>:11811
-	```
+        export ROS_DISCOVERY_SERVER=<ip_of_your_laptop>:11811
+        ```
 
 	Note: the robot will probably already have this line instructing it to connect to someone else's computer. Overwrite this line with your own to avoid conflicts. 
 
@@ -54,9 +54,9 @@ Now that you have worked with the robot in simulation and understand how to tele
 
 6. In order for the Turtlebot to receive and interpret commands, you must start the bringup launch file on the Turtlebot:
 
-	```bash
-	ros2 launch turtlebot3_bringup robot.launch.py
-	```
+        ```bash
+        ros2 launch turtlebot3_bringup robot.launch.py
+        ```
 
 # 2. Plotting Real-World Odometry
 
@@ -84,9 +84,9 @@ In this section, we will go through the mapping procedure followed in lab 2, and
 
 2. Additionally, before you start teleoperating the robot, record a rosbag file with the following topics: 
 
-	```bash
-	rosbag record /odom /scan /cmd_vel /tf -O physicaltb3_map.bag
-	```
+        ```bash
+        rosbag record /odom /scan /cmd_vel /tf -O physicaltb3_map.bag
+        ```
 
 3. When you have finished tracing the surroundings to complete the map, you can stop the bag file recording and save the resulting map.
 
@@ -114,21 +114,21 @@ Open-loop refers to the robot's operation created by the input signal does not d
 
 1. Launch a simulated turtlebot3 in Gazebo:
 
-	```bash
-	ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py
-	```
+        ```bash
+        ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py
+        ```
 
 2. By knowing the distance to be traveled, we can determine the constant speed and the amount of time that constant speed needs to be held to cover said distance. Use the command-tool `ros2 topic` to publish velocity commands to the robot:
 
-	```bash
-	ros2 topic pub /cmd_vel geometry_msgs/msg/Twist "{linear: {x: <value>, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.0}}"
-	```
+        ```bash
+        ros2 topic pub /cmd_vel geometry_msgs/msg/Twist "{linear: {x: <value>, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.0}}"
+        ```
 
 	After a certain amount of time (pos = vel * time), you will publish a twist message to effectively stop the robot from moving:
 
-	```bash
-	ros2 topic pub /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.0}}"
-	```
+        ```bash
+        ros2 topic pub /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.0}}"
+        ```
 	
 	For your convenience, we have prepared a simple python script that submits the commands to the terminal by using the `os` library. You will need to complete your selected values for time and speed.
 
