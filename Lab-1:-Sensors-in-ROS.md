@@ -162,9 +162,11 @@ We will now begin using sensor data in code. All code should be located in ROS p
 
 2. Copy the example code from this repo to the t516_lab1 subdirectory of your new package.
 
-3. Fill in all "TODO" lines of code to plot `/odom` data using matplotlib.
+3. Add the python scripts as entry points within the `setup.py` file of the new package. 
 
-4. Plot the odometry of the robot as you run the patrol example again with a radius of 1.
+4. Fill in all "TODO" lines of code to plot `/odom` data using matplotlib.
+
+5. Plot the odometry of the robot as you run the patrol example again with a radius of 1.
 
     **Deliverables**
 	
@@ -174,10 +176,10 @@ We will now begin using sensor data in code. All code should be located in ROS p
 	
     **5.3:** Take a screenshot of your plot.
 
-5. Record a rosbag to record the odometry data while you run the patrol example 5 more times with a radius of 1.
+6. Record a rosbag to record the odometry data while you run the patrol example 5 more times with a radius of 1.
 
     **Deliverable 5.4:** What command did you use to save the rosbag?
 
-6. Shut down Gazebo and use your rosbag to plot odometry.
+7. Shut down Gazebo and use your rosbag to plot odometry.
 
     **Deliverable 5.5:** Take a screenshot of your plot.
