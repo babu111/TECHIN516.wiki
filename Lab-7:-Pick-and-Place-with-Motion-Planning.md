@@ -84,7 +84,7 @@ This chunk of the code is in `trajectory_from_csv.py`. This file combines the tw
 
 We have now become acquainted with all the aspects related to the arm's kinematics, trajectory planning, and the use of joint angles (configuration space) or end-effector poses (task space) to direct the robot's movements. In this section, we will apply all of these elements to a sorting task, which involves picking up cubes of different colors and placing them on top of the corresponding tables. 
 
-{ image }
+![Screenshot from 2024-11-07 17-03-44](https://github.com/user-attachments/assets/5f83d0c9-d556-4460-af33-a4d5bfeb11e1)
 
 Drawing on your prior knowledge of trajectory planning from the previous section, as well as your experience from the previous lab assignment, think about how the sorting task can be broken down into smaller sub-tasks, such as sorting the green cube and sorting the red cube. Additionally, the process for sorting the green cube can involve the same steps as the pick-and-place task from lab 6. To refresh your memory, the pick-and-place task involves the following steps:
 
