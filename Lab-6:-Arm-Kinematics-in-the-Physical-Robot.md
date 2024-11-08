@@ -68,8 +68,6 @@ We will go through the steps of adding an object to our planning scene, which in
 
 	```bash
 	ros2 launch kortex_bringup kortex_sim_control.launch.py \
-	sim_ignition:=false \
-	sim_gazebo:=true \
 	robot_type:=gen3_lite \
 	robot_name:=gen3_lite \
 	dof:=6 \
