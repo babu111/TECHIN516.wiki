@@ -14,8 +14,6 @@ For the second half of this class we will use Kinova robotic arms. The lab has 3
 
 	```bash
 	ros2 launch kortex_bringup kortex_sim_control.launch.py \
-	sim_ignition:=false \
-	sim_gazebo:=true \
 	robot_type:=gen3_lite \
 	robot_name:=gen3_lite \
 	dof:=6 \
