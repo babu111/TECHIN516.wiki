@@ -80,7 +80,7 @@ This chunk of the code is in `trajectory_from_csv.py`. This file combines the tw
 
 	**1.5:** If you have any modifications to the script that would result in a better visualization experience, propose them here and take a second screenshot.
 
-# 2. Pick and Place with Obstacle Avoidance
+# 2. Programmatic Pick and Place
 
 We have now become acquainted with all the aspects related to the arm's kinematics, trajectory planning, and the use of joint angles (configuration space) or end-effector poses (task space) to direct the robot's movements. In this section, we will apply all of these elements to a sorting task, which involves picking up cubes of different colors and placing them on top of the corresponding tables. 
 
