@@ -100,7 +100,7 @@ Drawing on your prior knowledge of trajectory planning from the previous section
 
 However, for sorting the cubes, you should consider finding waypoints that won't hit the walls, and generating trajectories that guarantee a successful movement between picking and placing.
 
-1. Start the robot using the new launch file you placed in this package:
+1. Edit `sort_world.launch.py` and set the path to `sort_world.sdf`. Start the robot using the new launch file you placed in this package:
 
 	```bash
 	ros2 launch <your_package> sort_world.launch.py \
