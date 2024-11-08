@@ -66,7 +66,7 @@ qList = Quaternion.intermediates(qStart, qEnd, <numIntermediates>, include_endpo
 
 This chunk of the code is in `trajectory_from_csv.py`. This file combines the two composition of trajectory generation - positions along the path and quaternion interpolation. 
 
-1. Create a new ros2 python package to host the code for this lab. Move `trajectory_from_csv.py` and `gen3lite_pymoveit2.py` into that package. Don't forget to include the python files in the `setup.py`.  Move `sort_world.launch.py` into a subdirectory called "launch". Build and source the package.
+1. Create a new ros2 python package to host the code for this lab. Move `trajectory_from_csv.py` and `gen3lite_pymoveit2.py` into that package. Don't forget to include the python files in the `setup.py`. Move `sort_world.launch.py` into a subdirectory called "launch". Move `sort_world.sdf` into a subdirectory called "worlds". Build and source the package.
 
 2. Run the script and visualize the changes in both RViZ and Gazebo.
 
