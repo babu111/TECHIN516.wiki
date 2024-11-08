@@ -23,6 +23,8 @@ For the second half of this class we will use Kinova robotic arms. The lab has 3
 	launch_rviz:=false
 	```
 
+**Deliverable 1.1:** Which ros2 packages were installed using `install_kinova_dependencies.sh`?
+
 # 2. MoveIt
 
 Many robot manufacturers have programmed proprietary functions for controlling their robots. Many of them have also integrated with open source controllers like MoveIt which is the most popular package for motion planning, collision checking, inverse kinematics, path execution, and manipulation. We will use MoveIt to control the Kinova arms because it integrates better with the ROS ecosystem and generalizes to other platforms you might use one day. All MoveIt packages and dependencies should have been installed with the script you ran above. If you ever build your own robot you can use this package to avoid reinventing the wheel. Check out their official documentation to learn more:
