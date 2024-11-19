@@ -11,3 +11,5 @@ In this lab, you must showcase your ability to perform tasks using the robot arm
 **1.1:** Submit a link to your video of the robot performing the task.
 
 **1.2:** Describing your demo.
+
+**1.3:** Include a copy of your code for your demo.
