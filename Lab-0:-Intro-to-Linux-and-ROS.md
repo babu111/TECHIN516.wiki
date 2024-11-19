@@ -9,6 +9,8 @@ Welcome to TECHIN 516 Robotics Lab 1! We will be using this Github repo and wiki
 
 All the code will work most reliably on an operating system that has been installed directly to the machine, either as a stand-alone operating system like the lab laptops or dual-booted on your personal device. 
 
+When Ubuntu asks if you want to upgrade to version 24.04, select "Don't Upgrade". The code for this class will not work in any version besides 22.04.
+
 If you choose to use the lab laptops we suggest storing your work on a personal drive or in the cloud to avoid reliance on specific machines. Sign into the lab laptops with your UW net ID and password.
 
 Virtual machines may not work for everything but it is still beneficial to run your own Linux environment to allow you to experiment with the concepts and code at home. 
