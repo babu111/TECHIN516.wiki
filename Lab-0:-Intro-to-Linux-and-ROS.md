@@ -108,7 +108,7 @@ Follow the instructions in this section to learn about some basic command line i
 
 5. Understanding services
 
-    **Deliverable 3.1.5:** Figure out how to use the /kill service and use it to remove the second turtle you created in this section. Please write down the command:
+    **Deliverable 3.1.5:** Figure out how to use the /kill service and use it to remove the second turtle you created in this section. Please copy the command in your lab report:
 
 6. Understanding parameters
 
