@@ -104,7 +104,7 @@ In the same gazebo world, run the following examples and record your answers to 
 
     **Deliverable 4.1.1:** Describe how the robot is reaching the goal. Does it match position and orientation at the same time or does it move to each in a sequence?
 
-3. Edit the initial position of the robot to be different from the origin. Run the same command as before (x: 1, y: 1.5, w: -90).
+3. Move the robot to be different from the origin. Run the same command as before (x: 1, y: 1.5, w: -90).
 
     **Deliverables**
 	
