@@ -43,8 +43,8 @@ We will now repeat similar exercises to the previous lab, but you will get a sen
 
 	| 1 | 2 | 3 | 4 | 5 | 6 |
 	| - | - | - | - | - | - |
-	| 17 | 340 | 134 | 270 | 338 | 290 |
-	| 357 | 21 | 150 | 272 | 320 | 273 |
+	| 12 | -110 | -35 | -103 | -66 | -37 |
+	| -79 | -124 | -63 | -30 | -65 | 29 |
 
 	**Deliverable 3.1:** For each set of joint values, estimate the coordinates of the table grid the end-effector is above. 
 
