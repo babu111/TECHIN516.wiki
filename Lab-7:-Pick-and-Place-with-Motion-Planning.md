@@ -33,7 +33,7 @@ This Excel file calculates interpolate points along the Bezier curve based on 4 
 
 3. Create a copy of the Excel file.
 
-4. The start and end positions as well as P1 and P2 are already filled in for the excel file. You may use the P1 and P2 (which I did), but Jason chose other coordinates for P1 and P2. This is what he did. Use the markers and MoveIt to navigate to a random point of your own choice between the start and end. Use the following command to print the position of the end-effector in the base_link frame:
+4. The start and end positions as well as P1 and P2 are already filled in for the excel file. You may use the P1 and P2 (which I did), but Jason chose other coordinates for P1 and P2. If you want to use new coordinates, this is what he did: Use the markers and MoveIt to navigate to a random point of your own choice between the start and end of the Bezier curve. Use the following command to print the position of the end-effector in the base_link frame:
 
 	```bash
 	ros2 run tf2_ros tf2_echo base_link end_effector_link
