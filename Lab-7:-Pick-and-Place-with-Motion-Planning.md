@@ -93,16 +93,16 @@ You should have a command for trajectory_from_csv and gen3lite_pymoveit2.
 Move data.csv file to ~/ros2_ws (so you don't need to update the pathing for the `trajectory_from_csv.py` file).
 Edit data.csv so it doesn't have the time column, and it doesn't have the first headers row
 
-In trajectory_from_csv.py, add a period before the gen3lite_pymoveit2 line:
+In `trajectory_from_csv.py`, add a period before the gen3lite_pymoveit2 line:
 ```python
 from .gen3lite_pymoveit2 import Gen3LiteArm
 ```
 
-Update the qStart and qEnd in trajectory_from_csv.py, it should have 4 values as this is essentially the rotation/orientation. 
+Update the qStart and qEnd in `trajectory_from_csv.py`, it should have 4 values as this is essentially the rotation/orientation. 
 
-You need to have a main method, move the code in the __name__ == '__main__': part to a new function called main(), and in the __name__ == '__main__' part call main()
+You need to have a main method, move the code in the `__name__ == '__main__':` part to a new function called main(), and in the `__name__ == '__main__'` part call main()
 
-After doing this, then run colcon build. If you edit the files you will likely need to build again, ask ChatGPT for the command to build only this package so it doesn't do everything again. After colcon build, don't forget to source install/setup.bash (from ros2_ws)
+After doing this, then run `colcon build`. If you edit the files you will likely need to build again, ask ChatGPT for the command to build only this package so it doesn't do everything again. After colcon build, don't forget to `source install/setup.bash` (from ros2_ws)
 
 2. Run the script and visualize the changes in both RViZ and Gazebo.
 
