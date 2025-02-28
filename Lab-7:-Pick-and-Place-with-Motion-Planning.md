@@ -42,11 +42,18 @@ This will give you the position for P1. Repeat this to get P2. After you modify 
 
 5. Select the version of your choice (11 or 21 points) and paste that information into a file called `data.csv`. Make sure you use commas for value separation instead of tabs. 
 
-6. Run the python script: `plot_trajectory.py` to plot the points in 3D for visualization. You will run into import problems if you use GIX computer due to environment issues. Run `sudo apt remove python3.matplotlib`, then run `pip3 install matplotlib`. Finally, you can run the python script.
+Use the first table that is shorter (as I(Jason)) cannot confirm if the second one works. I just copy pasted and asked ChatGPT to give me a data.csv
+
+6. Run the python script: `plot_trajectory.py` to plot the points in 3D for visualization. 
+
+ADDED COMMENT:
+This code is in the Lab7 folder from the github repo.
+You will run into import problems if you use GIX computer due to environment issues. Run `sudo apt remove python3.matplotlib`, then run `pip3 install matplotlib`. Finally, you can run the python script.
 
 	**Deliverable 1.1:** Attach a screenshot of your plotted trajectory. 
 
 ## 1.2 Interpolating Orientations
+THIS ONE HAS A LOT THAT I (Jason) NEEDED TO CHANGE TO GET IT TO WORK
 
 So far, we have handled the position of the end-effector's pose along the trajectory with the Bezier curve. Next, we will need to generate smooth changes between the orientations that differ at positions.
 
@@ -67,7 +74,35 @@ qList = Quaternion.intermediates(qStart, qEnd, <numIntermediates>, include_endpo
 
 This chunk of the code is in `trajectory_from_csv.py`. This file combines the two composition of trajectory generation - positions along the path and quaternion interpolation. 
 
+
 1. Create a new ros2 python package to host the code for this lab. Move `trajectory_from_csv.py` and `gen3lite_pymoveit2.py` into that package. Don't forget to include the python files in the `setup.py`. Move `sort_world.launch.py` into a subdirectory called "launch". Move `sort_world.sdf` into a subdirectory called "worlds". Build and source the package.
+
+HOW TO GET THIS WORKING (Jason):
+In ros2_ws/src, run this command to create the new package (I think)
+```bash
+ros2 pkg create --build-type ament_cmake <package_name> (I called it lab_quaternion)
+```
+Then, follow the instructions. First go into the package folder, then cd into the folder with the same name as the package again (so it will be ros2_ws/src/lab_quaternion/lab_quaternion). This should have the __init__.py file. Move the `trajectory_from_csv.py` and `gen3lite_pymoveit2.py` here. 
+
+Then, cd .. back to the package folder (ros2_ws/src/lab_quaternion). Create a folder called `launch` and move `sort_world.launch.py`, and make a folder called "worlds" and move `sort_world.sdf` here.
+
+THERE ARE SOME THINGS YOU NEED TO CHANGE TO ACTUALLY GET IT TO RUN:
+In setup.py, you need to add these files into data_files and add commands into the console_scripts (ask ChatGPT how to do this)
+You should have a command for trajectory_from_csv and gen3lite_pymoveit2.
+
+Move data.csv file to ~/ros2_ws (so you don't need to update the pathing for the trajectory_from_csv.py file).
+Edit data.csv so it doesn't have the time column, and it doesn't have the first headers row
+
+In trajectory_from_csv.py, add a period before the gen3lite_pymoveit2 line:
+```python
+from .gen3lite_pymoveit2 import Gen3LiteArm
+```
+
+Update the qStart and qEnd in trajectory_from_csv.py, it should have 4 values as this is essentially the rotation/orientation. 
+
+You need to have a main method, move the code in the __name__ == '__main__': part to a new function called main(), and in the __name__ == '__main__' part call main()
+
+After doing this, then run colcon build. If you edit the files you will likely need to build again, ask ChatGPT for the command to build only this package so it doesn't do everything again. After colcon build, don't forget to source install/setup.bash (from ros2_ws)
 
 2. Run the script and visualize the changes in both RViZ and Gazebo.
 
@@ -82,6 +117,7 @@ This chunk of the code is in `trajectory_from_csv.py`. This file combines the tw
 	**1.5:** If you have any modifications to the script that would result in a better visualization experience, propose them here and take a second screenshot.
 
 # 2. Programmatic Pick and Place
+(I did not get this to work yet..... It launches with the cubes in Gazebo but I cannot get the arm to move yet...)
 
 We have now become acquainted with all the aspects related to the arm's kinematics, trajectory planning, and the use of joint angles (configuration space) or end-effector poses (task space) to direct the robot's movements. In this section, we will apply all of these elements to a sorting task, which involves picking up cubes of different colors and placing them on top of the corresponding tables. 
 
