@@ -48,7 +48,7 @@ Use the first table that is shorter (as I(Jason)) cannot confirm if the second o
 
 ADDED COMMENT:
 This code is in the Lab7 folder from the github repo.
-You will run into import problems if you use GIX computer due to environment issues. Run `sudo apt remove python3.matplotlib`, then run `pip3 install matplotlib`. Finally, you can run the python script.
+You will run into import problems if you use GIX computer due to environment issues. Run `sudo apt remove python3-matplotlib`, then run `pip3 install matplotlib`. Finally, you can run the python script.
 
 	**Deliverable 1.1:** Attach a screenshot of your plotted trajectory. 
 
