@@ -31,17 +31,18 @@ This Excel file calculates interpolate points along the Bezier curve based on 4 
 	ros2 launch kinova_gen3_lite_moveit_config sim.launch.py
 	```
 
-3. The start and end positions are already filled in. Use the markers and MoveIt to find 2 points between the start and end for control points of the bezier curve. Use the following command to print the position of the end-effector in the base_link frame:
+3. Create a copy of the Excel file.
+
+4. The start and end positions as well as P1 and P2 are already filled in for the excel file. You may use the P1 and P2 (which I did), but Jason chose other coordinates for P1 and P2. This is what he did. Use the markers and MoveIt to navigate to a random point of your own choice between the start and end. Use the following command to print the position of the end-effector in the base_link frame:
 
 	```bash
 	ros2 run tf2_ros tf2_echo base_link end_effector_link
 	```
-
-4. Create a copy of the Excel file and enter your points as P1 and P2.
+This will give you the position for P1. Repeat this to get P2. After you modify P1 and P2, you will see the coordinates for the 11/21 points change.
 
 5. Select the version of your choice (11 or 21 points) and paste that information into a file called `data.csv`. Make sure you use commas for value separation instead of tabs. 
 
-6. Run the python script: `plot_trajectory.py` to plot the points in 3D for visualization.
+6. Run the python script: `plot_trajectory.py` to plot the points in 3D for visualization. You will run into import problems if you use GIX computer due to environment issues. Run `sudo apt remove python3.matplotlib`, then run `pip3 install matplotlib`. Finally, you can run the python script.
 
 	**Deliverable 1.1:** Attach a screenshot of your plotted trajectory. 
 
