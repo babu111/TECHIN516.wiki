@@ -80,9 +80,9 @@ This chunk of the code is in `trajectory_from_csv.py`. This file combines the tw
 HOW TO GET THIS WORKING (Jason):
 In ros2_ws/src, run this command to create the new package (I think)
 ```bash
-ros2 pkg create --build-type ament_cmake <package_name> (I called it lab_quaternion)
+ros2 pkg create --build-type ament_cmake <package_name> # (I called it lab_quaternion)
 ```
-Then, follow the instructions. First go into the package folder, then cd into the folder with the same name as the package again (so it will be ros2_ws/src/lab_quaternion/lab_quaternion). This should have the __init__.py file. Move the `trajectory_from_csv.py` and `gen3lite_pymoveit2.py` here. 
+Then, follow the instructions. First go into the package folder, then cd into the folder with the same name as the package again (so it will be ros2_ws/src/lab_quaternion/lab_quaternion). This should have the `__init__.py` file. Move the `trajectory_from_csv.py` and `gen3lite_pymoveit2.py` here. 
 
 Then, cd .. back to the package folder (ros2_ws/src/lab_quaternion). Create a folder called `launch` and move `sort_world.launch.py`, and make a folder called "worlds" and move `sort_world.sdf` here.
 
@@ -90,7 +90,7 @@ THERE ARE SOME THINGS YOU NEED TO CHANGE TO ACTUALLY GET IT TO RUN:
 In setup.py, you need to add these files into data_files and add commands into the console_scripts (ask ChatGPT how to do this)
 You should have a command for trajectory_from_csv and gen3lite_pymoveit2.
 
-Move data.csv file to ~/ros2_ws (so you don't need to update the pathing for the trajectory_from_csv.py file).
+Move data.csv file to ~/ros2_ws (so you don't need to update the pathing for the `trajectory_from_csv.py` file).
 Edit data.csv so it doesn't have the time column, and it doesn't have the first headers row
 
 In trajectory_from_csv.py, add a period before the gen3lite_pymoveit2 line:
